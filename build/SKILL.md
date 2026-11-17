@@ -1,7 +1,6 @@
 ---
 name: build
-description: Build a project from its brief, one milestone at a time, with a verify command and the owner's look and play as the only gates.
-disable-model-invocation: true
+description: Build a project from its brief, one milestone at a time. Use when a brief with numbered milestones or tickets exists and the owner asks to build or resume one. In the session that wrote the brief, hand off instead, ending on `/build` as the opening line of a fresh session.
 ---
 
 # Build from the brief
