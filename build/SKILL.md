@@ -50,7 +50,9 @@ For each milestone, in order:
    and where those live. Their verdict decides whether the
    milestone is done, and it goes into the brief under that milestone. A rejected milestone goes
    back to step 1 with the verdict as its requirement; an accepted one gets its step 5 record
-   updated to done.
+   updated to done. Where the project keeps an outbox to a design repo (`docs/to-design.md`),
+   an accepted milestone also appends its entry there, in the form the file's head gives, in
+   the same commit as the verdict.
 7. Kept repos: squash-merge the branch locally once the milestone is done (load
    `claude-code-gotchas` first). Where step 6 applies, that is after the owner's verdict, never
    before, with the verdict and the updated `AGENTS.md` committed on the branch first.
