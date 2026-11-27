@@ -15,7 +15,8 @@ lazily and written the moment a thing resolves, never batched for session end. F
 
 - A term that conflicts with the glossary is called out in the same turn: "`GLOSSARY.md` defines
   X as A; you mean B. Which?"
-- An overloaded word gets one canonical term; the others go under `_Avoid_`.
+- An overloaded word gets one canonical term. A rejected word goes under `_Avoid_` only when the
+  repo already uses it with the other meaning.
 - A relationship between concepts is stress-tested with a concrete edge case before it is written.
 - A claim about how the code works is checked against the code, and a contradiction surfaced.
 
