@@ -11,19 +11,24 @@ You are starting a build session. The brief is the spec and the task list. Nothi
 
 A file in `docs/` (the grill's output, or a plan the owner wrote). It holds the problem, the
 solution, the decisions, what is out of scope, and **numbered milestones, each with a done
-check**. Read it whole before touching code, along with `GLOSSARY.md` and the repo's `AGENTS.md`.
+check and a `Status:` line**. Read it whole before touching code, along with `GLOSSARY.md` and
+the repo's `AGENTS.md`.
 
 Kept repos may hold tickets instead: one file each in `docs/tickets/NN-slug.md`, with a
 `Status:` line. Treat a ticket exactly like a milestone.
 
 ## Where to start
 
-Read the "where the work stands" section of `AGENTS.md` (with tickets, their `Status:` lines).
-Start at the first milestone it does not record as done. If it records that milestone as
-partly built, resume at the first unfinished part it names, and never rebuild a part it records
-as done. A milestone recorded as built and awaiting the owner's verdict resumes at step 6 and is
-not rebuilt. With no such record, start at milestone 1. Read `git log` as well: a milestone's
-commits name the lines of its done check that are already green.
+Read each milestone's `Status:` line in the brief (with tickets, each ticket's own). The
+`Status:` line is the only record of progress. A repo that still keeps one in a "where the work
+stands" section of `AGENTS.md` gets it moved first: copy each milestone's state into its
+`Status:` line, then delete the section.
+
+Start at the first milestone not recorded as done. If it is recorded as partly built, resume at
+the first unfinished part its line names, and never rebuild a part recorded as done. A milestone
+recorded as built and awaiting the owner's verdict resumes at step 6 and is not rebuilt. With no
+record in either place, start at milestone 1. Read `git log` as well: a milestone's commits name
+the lines of its done check that are already green.
 
 ## The loop
 
@@ -44,8 +49,8 @@ For each milestone, in order:
    check's owner play is step 6; everything else in it is green here.
 4. Commit, with the milestone in the subject. Throwaway repos commit on `main`; kept repos
    work on a branch per ticket.
-5. Update the "where the work stands" section of `AGENTS.md` (and the ticket's `Status:` line),
-   naming any milestone left partly built and the part to resume at.
+5. Update the milestone's `Status:` line in the brief (or the ticket's), naming any part left
+   unbuilt and where to resume.
 6. Where feel matters, stop and hand it to the owner at F5, naming the numbers they can change
    and where those live. Their verdict decides whether the
    milestone is done, and it goes into the brief under that milestone. A rejected milestone goes
@@ -55,7 +60,7 @@ For each milestone, in order:
    the same commit as the verdict.
 7. Kept repos: squash-merge the branch locally once the milestone is done (load
    `claude-code-gotchas` first). Where step 6 applies, that is after the owner's verdict, never
-   before, with the verdict and the updated `AGENTS.md` committed on the branch first.
+   before, with the verdict and the `Status:` line committed on the branch first.
 8. Compact, then the next milestone.
 
 **When the brief is wrong or silent, fix the brief in place.** Never guess silently and never
@@ -67,7 +72,7 @@ not appended below.
 When the owner says to run several milestones unattended, the run is one unit on one branch (a
 kept repo names the branch for the run, not for a ticket).
 
-- For each milestone in order, do steps 2 to 5, then compact. Commit the `AGENTS.md` update with
+- For each milestone in order, do steps 2 to 5, then compact. Commit the `Status:` line with
   the milestone. Skip steps 1, 6 and 7: the owner is not there to look.
 - Step 5 records a milestone with no owner play as done, and one with an owner play as **built,
   awaiting verdict**.
@@ -81,8 +86,8 @@ kept repo names the branch for the run, not for a ticket).
 
 ## Ending a session
 
-Make the "where the work stands" section of `AGENTS.md` true: what landed, what is open, the next
-milestone. Write no dated note; a measured number or a verdict goes in the brief under its
+Make every `Status:` line in the brief true: what landed, what is open, where the next milestone
+resumes. Write no dated note; a measured number or a verdict goes in the brief under its
 milestone. End with one line the owner can paste to start the next session.
 
 ## Not here
