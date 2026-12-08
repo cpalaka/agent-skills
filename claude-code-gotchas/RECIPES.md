@@ -76,8 +76,9 @@ Afterwards the truth is in the transcript: the model and `.effort` on every assi
 ## E1 Red it first
 
 A check that cannot fail cannot pass either. Before believing a post-fix number: reproduce the
-known-bad to the figure on record, then show the fix turns the same instrument green. For every
-predicate an acceptance criterion names, name the mutation that reds it and run it. A control that
+known-bad to the figure on record, then show the fix turns the same instrument green. In kept code,
+for each predicate a merge or release decision rests on, name the mutation that reds it and run it.
+In a prototype, red the verify command once, when it is written. A control that
 fails for some other reason (a composite verdict, a fault absorbed by a clamp or a default, an
 expected value read from the thing under test) is not a control for that predicate. Two agreeing
 readings from one instrument are one reading (E7).

@@ -79,9 +79,12 @@ A check that cannot go red proves nothing (E1).
 | D5 | A subagent reports an `@import` block that is stale or absent | It receives its parent's memoized import walk | Settle with a live probe: the body is in the injected context or it is not |
 | D6 | `<!-- markers -->` your tool looks for are gone from the injected copy | The harness strips HTML-comment lines from injected files | Read markers from disk |
 | D7 | A Workflow script's `args` list arrives as a string | Stringified JSON | Pass arrays as real JSON values |
-| D8 | A subagent's self-reported metric is wrong | It is a claim | Re-run the gate yourself, never by the agent that wrote the diff |
+| D8 | A subagent's self-reported metric is wrong | It is a claim | Re-run the project's verify command yourself, never by the agent that wrote the diff |
 
 ## E. Reading a result
+
+These rows say how to make a check discriminate. How many checks run is set by the project's stage:
+the global instructions' § Proportion, where the host has one.
 
 | # | Symptom | Cause | Fix |
 |---|---|---|---|
@@ -90,7 +93,7 @@ A check that cannot go red proves nothing (E1).
 | E3 | An oracle says success while the thing never happened | Oracles report their own state, not the artifact's | Read the artifact: the log line, the byte count, the `time=` reached → R |
 | E4 | "Not in the repo", "dead code", "nothing owns X" is wrong | The claim spans the project; the instrument's reach was smaller | Name the instrument's reach in the claim → R |
 | E5 | A criterion quoting `27 of 28` can never pass again | The number belongs to one run of one tree | Criteria quote the predicate, never a gate's printed count |
-| E6 | Reviewers read eleven acceptance criteria and missed five defective ones | Reading cannot see what executing does | Execute every criterion against the live system |
+| E6 | Reviewers read eleven acceptance criteria and missed five defective ones | Reading cannot see what executing does | In kept code, execute each criterion against the live system. In a prototype the verify command and the owner's play are the execution |
 | E7 | Two passes agree | Same instrument, or one copied the other: one reading | Ask what single artifact both read |
 | E8 | A compaction summary's figure enters a commit | Compaction keeps conclusions and drops derivations | Re-derive any figure before it enters a record |
 | E9 | A multi-edit "succeeded" | An all-or-nothing edit dropped on one drifted anchor; a failed `git add` did not stop the chained `git commit` | Read `git show --stat` and the diff back, never the exit code |
