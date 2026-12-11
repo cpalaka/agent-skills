@@ -1,6 +1,6 @@
 ---
 name: build
-description: Build a project from its brief, one milestone at a time. Use when a brief with numbered milestones or tickets exists and the owner asks to build or resume one. In the session that wrote the brief, hand off instead, ending on `/build` as the opening line of a fresh session.
+description: Build a project from its brief, one milestone at a time. Use when a brief with numbered milestones or tickets exists and the owner asks to build or resume one.
 ---
 
 # Build from the brief
@@ -9,10 +9,15 @@ You are starting a build session. The brief is the spec and the task list. Nothi
 
 ## The brief
 
-A file in `docs/` (the grill's output, or a plan the owner wrote). It holds the problem, the
-solution, the decisions, what is out of scope, and **numbered milestones, each with a done
-check and a `Status:` line**. Read it whole before touching code, along with `GLOSSARY.md` and
-the repo's `AGENTS.md`.
+A file in `docs/` (the grill's output, or a plan the owner wrote), or one in a design repo the
+owner names. It holds the problem, the solution, the decisions, what is out of scope, and
+**numbered milestones, each with a done check and a `Status:` line**. Read it whole before
+touching code, along with `GLOSSARY.md` and the repo's `AGENTS.md`.
+
+A brief in another repo is read-only apart from its `Status:` lines, which are committed there
+by explicit path. What the steps below write into the brief (a verdict, a measured number, a
+fix to the brief) goes where that brief says; where it does not say, in a file in this repo
+that the hand-over names.
 
 Kept repos may hold tickets instead: one file each in `docs/tickets/NN-slug.md`, with a
 `Status:` line. Treat a ticket exactly like a milestone.
@@ -61,7 +66,8 @@ For each milestone, in order:
 7. Kept repos: squash-merge the branch locally once the milestone is done (load
    `claude-code-gotchas` first). Where step 6 applies, that is after the owner's verdict, never
    before, with the verdict and the `Status:` line committed on the branch first.
-8. Compact, then the next milestone.
+8. Go on to the next milestone. The `Status:` lines carry the state, so a fresh session
+   resumes as well as this one.
 
 **When the brief is wrong or silent, fix the brief in place.** Never guess silently and never
 trim the thing a milestone exists to test. A superseded decision is rewritten where it stands,
@@ -72,7 +78,7 @@ not appended below.
 When the owner says to run several milestones unattended, the run is one unit on one branch (a
 kept repo names the branch for the run, not for a ticket).
 
-- For each milestone in order, do steps 2 to 5, then compact. Commit the `Status:` line with
+- For each milestone in order, do steps 2 to 5. Commit the `Status:` line with
   the milestone. Skip steps 1, 6 and 7: the owner is not there to look.
 - Step 5 records a milestone with no owner play as done, and one with an owner play as **built,
   awaiting verdict**.

@@ -55,7 +55,7 @@ sets it.
 
 ### build
 
-The one process Skill. Starts a build session from a brief in `docs/`: numbered milestones, each
+The one process Skill. Starts a build session from a brief in `docs/` or in a design repo the owner names: numbered milestones, each
 with a done check, built in order from wherever `AGENTS.md` says the work stands. Where the owner's
 play decides a milestone, it opens with a first look: the least that shows its picture, which the
 owner accepts before the rest is built. Each is closed by the done check plus the project's verify

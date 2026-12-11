@@ -41,7 +41,8 @@ a gotcha is surprising).
 ### Building
 
 **Brief**:
-The one file in a project's `docs/` that the `build` Skill works from: the problem, the solution,
+The one file the `build` Skill works from, in a project's `docs/` or in a design repo the owner
+names: the problem, the solution,
 the decisions, what is out of scope, and the numbered Milestones. It is the spec and the task list;
 a wrong Brief is fixed in place, never guessed around.
 _Avoid_: spec, plan, PRD (all three are what the Brief replaces as separate artifacts), ticket (a
