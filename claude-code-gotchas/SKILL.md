@@ -1,6 +1,6 @@
 ---
 name: claude-code-gotchas
-description: Claude Code failures that report success, by symptom: sandbox, shell, git, subagents, reading a result, Codex, permissions. Consult before trusting a clean reading from a sandboxed command, before any squash-merge or push of main, before dispatching a subagent, before filing an absence claim ("not in the repo", "dead code", "no regression"), when a command fails `Operation not permitted`, when a gate passes on a tree you expected red, and when a settings key has no effect in a desktop-app session.
+description: Claude Code failures that report success, by symptom: sandbox, shell, git, subagents, reading a result, Codex, permissions. Consult before trusting a clean reading from a sandboxed command, before any squash-merge or push of main, before dispatching a subagent, before filing an absence claim ("not in the repo", "dead code", "no regression"), and when a gate passes on a tree you expected red. For a single error string such as `Operation not permitted`, or a settings key that has no effect in a desktop-app session, grep this skill's `SKILL.md` and `RECIPES.md` by file path for it instead of loading the skill (a recursive grep over the skills folder skips symlinked skills).
 ---
 
 # Claude Code gotchas
@@ -42,7 +42,6 @@ A check that cannot go red proves nothing (E1).
 | # | Symptom | Cause | Fix |
 |---|---|---|---|
 | B1 | `VAR=value cmd "$VAR"` hands `cmd` an empty argument; a grep over the dead run reads clean | Expansion happens before the prefix applies | `export VAR=value` on its own line first |
-| B2 | `unexpected EOF` from a heredoc inside `$(...)` in an `&&` chain | The harness wrapper | Write the body to a file inside the repo and `-F` it |
 | B3 | `$(…)` and backticks inside a heredoc body expand | Unquoted delimiter | `<<'EOF'`, always |
 | B4 | `sort`, `comm`, `join` disagree; `awk` dies `towc: multibyte conversion failure` with exit 0 and nothing printed; `[A-Z]` matches `abc` | Locale: macOS bash 3.2 collation and UTF-8 awk | One `LC_ALL=C` over the whole pipeline, `awk` over prose included |
 | B5 | An unattended tool (launchd, a hook) mangles non-ASCII | No UTF-8 locale there | Pin the encoding in the tool (`encoding="utf-8"`, `ruby -E UTF-8`); red-test with `LANG=en_US.US-ASCII`, since Python 3.7+ turns on UTF-8 mode under `LC_ALL=C` |
@@ -57,7 +56,7 @@ A check that cannot go red proves nothing (E1).
 | C1 | A peer's staged files rode onto `main` and back | `git status; git checkout main && …` in one call runs the checkout before you read the status | `git status -sb` in its own call; act on it before any switch |
 | C2 | Heavy screenshots or fixtures live in `main`'s history forever | A squash carries only the branch's final tree; deleted after the merge, the bytes stay | Prune throwaway artifacts on the branch before the squash |
 | C3 | `git branch -d` refuses a branch you just squash-merged; a diff against `main` says commits are missing | A squash leaves no merge commit, and once `main` moves a diff against it is wrong | `git diff --quiet <squash-sha> <branch> && git branch -D <branch>` |
-| C4 | A peer's commit on your branch vanishes under your squash subject; merge, commit and diff all look right | In a shared checkout a peer commits to whatever branch is checked out | `git cherry -v main <branch>` first; their commits print `-`; cherry-pick them to `main` before squashing |
+| C4 | A peer's commit on your branch vanishes under your squash subject; merge, commit and diff all look right | In a shared checkout a peer commits to whatever branch is checked out | `git cherry -v main <branch>` first and read the subjects: a commit you did not make is a peer's, and it prints `+` like yours. Cherry-pick it to `main` (it then prints `-`) before squashing |
 | C5 | Asset files you restored come back with preview state; valid syntax, nothing flags it | An open Godot or Unity editor flushes in-memory copies on its own schedule | `git status --porcelain` immediately before the merge must list only your files; close the editor for the merge window; reload from disk after |
 | C6 | A commit lands on the wrong branch and succeeds | A peer switched the branch under you | Read the branch name in `git commit`'s first output line, every commit |
 | C7 | `git commit -F file` produces a one-line or body-less commit, exit 0 | The file's first line is the subject, then a blank line, then the body | Write the file at the repo root (A1), untracked, and remove it after |
