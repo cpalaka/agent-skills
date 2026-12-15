@@ -48,6 +48,7 @@ A check that cannot go red proves nothing (E1).
 | B6 | `grep -c` over a transcript dies `exceeds complexity limits`; a count comes back empty rather than zero; a NUL byte makes a file unsearchable | The harness `grep` is ugrep (`-I --ignore-files`); `/usr/bin/grep` rejects `{N}` above 255; a path starting with `-` (every `~/.claude/projects/-Users-…`) parses as an option; `grep -c` exits 1 on zero | `/usr/bin/grep` for long alternations; `./`, `--`, `-e` for paths; `c=$(grep -c … 2>/dev/null); c=${c:-0}`; `command grep`, `awk` or `rg` where a negative is load-bearing |
 | B7 | A recursive search over `~/.claude/skills` or `~/.agents/skills` finds nothing | Both greps skip symlinked directories under `-r`; `rg` needs `-L` | ugrep `-R`, `/usr/bin/grep -RS`, or glob the files so the shell resolves the link |
 | B8 | `cmd \| grep X \|\| echo "no X"` reports clean when `cmd` failed | `2>/dev/null` hid why; absent output is not evidence | Check `cmd`'s exit status first; print the table and read it |
+| B9 | A script's reading of an `eval`'d JS object literal is empty every time, while the same expression run by hand prints it | macOS bash 3.2 brace-expanded `{ a: 1, b: 2 }` written inside a nested `"$(fn "…")"` passed as an argument, so `fn` ran once per comma-separated piece and each broken eval printed nothing (a plain `x="$(fn "…")"` was not split) | Read the expression into a variable from a quoted heredoc (`read -r -d '' EXPR <<'JS'`) and pass `"$EXPR"`; `bash -x` shows the split |
 
 ## C. Git
 
