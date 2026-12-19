@@ -42,7 +42,7 @@ entry is a per-line owner decision, never a way to turn a red scan green.
 
 - Everything here without a `PROVENANCE.md` is hand-authored. A directory carrying one is
   vendored third-party work ([ADR 0007](docs/adr/0007-vendor-unchanneled-third-party-skills.md));
-  its `PROVENANCE.md` lists the local edits a manual upstream sync must re-apply. Today: `unslop/`.
+  its `PROVENANCE.md` lists the local edits a manual upstream sync must re-apply. Today: none.
 - A Skill that names another Skill which may not be installed gates the step on that Skill's
   directory existing under `~/.claude/skills` or `~/.agents/skills`, and skips when it does not.
 - Renaming or retiring a Skill means updating every live reference (other Skills, `README.md`,
@@ -64,6 +64,5 @@ session the owner asks for more does it.
 
 ## Working here
 
-Verify command: `.githooks/leak-guard.sh scan`. The one test suite is `skill-updater`'s, run as its
-`SKILL.md` says. Work runs under the `build` Skill from a brief in `docs/`; this repo keeps no
+Verify command: `.githooks/leak-guard.sh scan`. There is no test suite. Work runs under the `build` Skill from a brief in `docs/`; this repo keeps no
 tracker. Codex reviews here and does not build.

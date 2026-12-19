@@ -14,7 +14,7 @@ context matches its `description`, or explicitly as `/skill-name` in Claude Code
 Per Skill, through the [`skills` CLI](https://github.com/vercel-labs/skills):
 
 ```sh
-npx skills add cpalaka/agent-skills -s claude-code-gotchas
+npx skills add cpalaka/agent-skills -s domain-modeling
 ```
 
 Repeat `-s` for each Skill you want; it takes several in one invocation.
@@ -27,8 +27,8 @@ reinstall step:
 git clone https://github.com/cpalaka/agent-skills.git
 cd agent-skills
 
-ln -s "$PWD/claude-code-gotchas" ~/.claude/skills/claude-code-gotchas   # Claude Code
-ln -s "$PWD/claude-code-gotchas" ~/.agents/skills/claude-code-gotchas   # Codex
+ln -s "$PWD/domain-modeling" ~/.claude/skills/domain-modeling   # Claude Code
+ln -s "$PWD/domain-modeling" ~/.agents/skills/domain-modeling   # Codex
 ```
 
 ### Setting up a clone
@@ -72,20 +72,6 @@ A session started by a coordinator runs the same loop and reports to it: the coo
 
 [`SKILL.md`](build/SKILL.md)
 
-### claude-code-gotchas
-
-Claude Code failures that report success, one symptom per row: the sandbox's two `$TMPDIR`s and
-denied heredocs, the harness `grep`, squash-merges that drop a peer's commit, subagents that
-inherit the parent's model, oracles that say success while nothing happened, permission rules
-that match a `grep` pattern. Each row carries its cause and fix; the ten fixes longer than a line
-have recipes in `RECIPES.md`. Model-invoked: it fires before a squash-merge, a subagent dispatch, an
-absence claim, or trusting a clean reading from a sandboxed command.
-
-**When to use:** a command behaves unexpectedly under Claude Code, or before any of the four
-moments the description names.
-
-[`SKILL.md`](claude-code-gotchas/SKILL.md)
-
 ### coordinate
 
 The other process Skill. One session runs a brief's build through build sessions the owner can
@@ -115,52 +101,6 @@ code, or a decision needs recording.
 
 [`SKILL.md`](domain-modeling/SKILL.md)
 
-### godot-architecture-review
-
-A convergent, re-runnable architecture review and refactor campaign for Godot projects — *A
-Philosophy of Software Design* (deep modules, depth-as-leverage, information hiding) adapted so it
-does not fight Godot's idioms. Each run leaves artifacts that make the next run cheaper and
-quieter: re-runs find *less*, never loop, never re-raise settled items. One phase per fresh
-session.
-
-**When to use:** a Godot project needs an architecture review, a refactor or deepening campaign,
-or you want to set up the review loop.
-
-[`SKILL.md`](godot-architecture-review/SKILL.md)
-
-### skill-updater
-
-Checks installed skills and plugins for upstream updates and applies them. The installer deletes
-and recopies a skill folder and reports success either way, so the engine refuses to update over a
-hand edit, tells an edit from a folder the installer merely left behind, and reads every result
-back from disk. Trusted sources apply unprompted and community sources ask first. Personal
-checkouts are reported and never changed.
-
-### unslop
-
-Cuts AI tells from prose and rewrites it in a human voice — docs, READMEs, essays, release notes,
-commit bodies. Not for code, logs, or terminal replies. **Vendored third-party work**, not
-hand-authored: see [`PROVENANCE.md`](unslop/PROVENANCE.md) for its upstream, pinned commit and
-local edits, and [`unslop/LICENSE`](unslop/LICENSE) for the notice that governs it.
-
-**When to use:** "this reads like AI".
-
-[`SKILL.md`](unslop/SKILL.md)
-
-## Skills these bodies name
-
-Bodies here name third-party Skills as things an agent runs. They are not bundled; install the
-ones you want from their own repos.
-
-| Skill | Named by | Install from |
-|---|---|---|
-| `grilling` | `godot-architecture-review` | [`mattpocock/skills`](https://github.com/mattpocock/skills) |
-| `codebase-design` | `godot-architecture-review` | [`mattpocock/skills`](https://github.com/mattpocock/skills) |
-| `godot-gdscript-patterns` | `godot-architecture-review` | [`wshobson/agents`](https://github.com/wshobson/agents) |
-
-Derived, not stored: sweep the shipped bodies for each name. Every one of these is optional; where
-a body calls a Skill that may not be installed, the step skips.
-
 ## History
 
 Until October 2026 this repository also shipped a spec-to-tickets-to-implementation pipeline
@@ -169,10 +109,14 @@ Chunk library of imported dev-process rules, pinned subagent seat definitions, a
 `init-project` engine that stamped projects onto all of it. They were retired in favour of the
 `build` Skill and a brief per project. Four lesson Skills went with them (`verification-discipline`,
 `sandbox-and-permissions`, `git-flow-squash`, `parallel-work`), condensed into the symptom table of
-`claude-code-gotchas`, and `refresh-context` folded into `domain-modeling`, which replaced the
+`claude-code-gotchas` (itself retired in December 2026), and `refresh-context` folded into `domain-modeling`, which replaced the
 third-party Skill of that name. The glossary file was `CONTEXT.md` until 2026-10-23, when it
 took upstream's name `GLOSSARY.md`. `git log` before that date has every file, and
 [`docs/adr/`](docs/adr/) keeps the decisions as they were made.
+
+On 2026-12-18 `claude-code-gotchas`, `godot-architecture-review`, `skill-updater` and the vendored
+`unslop` were retired after a use audit: an ablation on four of the catalog's silent traps found no
+difference with or without it, and the other three had gone unused. `git log` has every file.
 
 ## Docs
 
@@ -183,4 +127,4 @@ took upstream's name `GLOSSARY.md`. `git log` before that date has every file, a
 
 ## License
 
-MIT. See [LICENSE](LICENSE). `unslop/` is vendored third-party work and carries its own notice.
+MIT. See [LICENSE](LICENSE).

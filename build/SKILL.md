@@ -67,8 +67,7 @@ For each milestone, in order:
    updated to done. Where the project keeps an outbox to a design repo (`docs/to-design.md`),
    an accepted milestone also appends its entry there, in the form the file's head gives, in
    the same commit as the verdict.
-7. Kept repos: squash-merge the branch locally once the milestone is done (load
-   `claude-code-gotchas` first). Where step 6 applies, that is after the owner's verdict, never
+7. Kept repos: squash-merge the branch locally once the milestone is done. Where step 6 applies, that is after the owner's verdict, never
    before, with the verdict and the `Status:` line committed on the branch first.
 8. Go on to the next milestone. The `Status:` lines carry the state, so a fresh session
    resumes as well as this one.

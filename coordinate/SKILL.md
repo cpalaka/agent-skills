@@ -66,7 +66,7 @@ Send one only where the answer can wait that long.
 
 - **A pass.** Record the verdict under the milestone and set its `Status:` line, committed by
   explicit path. Squash-merge the branch from the main checkout, in the order the milestones
-  started; where `claude-code-gotchas` is installed, load it first. Add any trap the milestone
+  started. Add any trap the milestone
   found to the brief's facts. Then start what the owner named.
 - **A stacked branch after that merge** still carries the commits of the branch under it. Before
   its own merge, once its session has reported: `git -C <its worktree> rebase --onto main <the
