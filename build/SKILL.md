@@ -1,18 +1,22 @@
 ---
 name: build
-description: Build a project from its brief, one milestone at a time. Use when a brief with numbered milestones or tickets exists and the owner asks to build or resume one.
+description: Build a project from its brief, one milestone at a time. Use when a brief with numbered milestones or tickets exists and the owner, or a coordinator's kickoff, asks to build or resume one.
 ---
 
 # Build from the brief
 
-You are starting a build session. The brief is the spec and the task list. Nothing else is.
+You are starting a build session. The brief is the spec and the task list. Nothing else is. You
+report to whoever started the session: the owner, or a coordinator session whose kickoff says so.
 
 ## The brief
 
 A file in `docs/` (the grill's output, or a plan the owner wrote), or one in a design repo the
 owner names. It holds the problem, the solution, the decisions, what is out of scope, and
-**numbered milestones, each with a done check and a `Status:` line**. Read it whole before
-touching code, along with `GLOSSARY.md` and the repo's `AGENTS.md`.
+**numbered milestones, each with a done check and a `Status:` line**. Read it before touching
+code, along with `GLOSSARY.md` and the repo's `AGENTS.md`: whole when it is short; past about
+20 KB, its preamble (how to work, the decisions, the facts), your milestone in full, and the
+`Status:` notes of the milestones yours builds on. A kickoff that lists what to read first
+replaces this list.
 
 A brief in another repo is read-only apart from its `Status:` lines, which are committed there
 by explicit path. What the steps below write into the brief (a verdict, a measured number, a
@@ -24,10 +28,10 @@ Kept repos may hold tickets instead: one file each in `docs/tickets/NN-slug.md`,
 
 ## Where to start
 
-Read each milestone's `Status:` line in the brief (with tickets, each ticket's own). The
-`Status:` line is the only record of progress. A repo that still keeps one in a "where the work
-stands" section of `AGENTS.md` gets it moved first: copy each milestone's state into its
-`Status:` line, then delete the section.
+A kickoff that names a milestone starts there. Otherwise read each milestone's `Status:` line in
+the brief (with tickets, each ticket's own). The `Status:` line is the only record of progress.
+A repo that still keeps one in a "where the work stands" section of `AGENTS.md` gets it moved
+first: copy each milestone's state into its `Status:` line, then delete the section.
 
 Start at the first milestone not recorded as done. If it is recorded as partly built, resume at
 the first unfinished part its line names, and never rebuild a part recorded as done. A milestone
@@ -48,8 +52,8 @@ For each milestone, in order:
    least here.
 2. Build the rest. A milestone can outlast one context, and after a compaction only the repo
    and the brief are whole: commit at each line of the done check that goes green, the
-   milestone and the line in the subject, and put a draft or a measured number in a file when
-   you make it.
+   milestone and the line in the subject, and put a draft, a measured number or a finding in a
+   file when you make it.
 3. Run its done check and the project's verify command. Both green, or it is not done. A done
    check's owner play is step 6; everything else in it is green here.
 4. Commit, with the milestone in the subject. Throwaway repos commit on `main`; kept repos
@@ -73,6 +77,27 @@ For each milestone, in order:
 trim the thing a milestone exists to test. A superseded decision is rewritten where it stands,
 not appended below.
 
+## Started by a coordinator
+
+The coordinator stands where the owner stands in the loop, and it keeps the brief's records. Its
+kickoff names your milestone, what to read first, the paths you may change and the file your
+findings go in. Build that one milestone.
+
+- Step 1: build the first look, judge it yourself against the brief, commit it and go on.
+- Steps 2 to 4 as written, with each measured number and each finding in the findings file when
+  you make it.
+- Steps 5 and 7 are the coordinator's: the `Status:` line, the verdict's record and the merge.
+- Step 6 is your report, and it ends your turn. In order: the branch and the commit; each line of
+  the done check with its output; what was not run; how the owner plays it (the command, the
+  addresses, what to judge at each); what the brief got wrong. End there: the reader is a session,
+  and it decides what comes next.
+- A brief that is wrong or silent goes into the report; the coordinator fixes the brief.
+- A question you cannot settle: commit what you have and end your turn with the question as your
+  report. The coordinator reads a message when your turn ends, and you read its answer the same
+  way.
+- A correction after the owner's verdict arrives as a message to this session. It is the
+  requirement for another pass through steps 2 to 6.
+
 ## Unattended runs
 
 When the owner says to run several milestones unattended, the run is one unit on one branch (a
@@ -92,13 +117,15 @@ kept repo names the branch for the run, not for a ticket).
 
 ## Ending a session
 
-Make every `Status:` line in the brief true: what landed, what is open, where the next milestone
-resumes. Write no dated note; a measured number or a verdict goes in the brief under its
-milestone. End with one line the owner can paste to start the next session.
+In a session the owner started, make every `Status:` line in the brief true: what landed, what
+is open, where the next milestone resumes. Write no dated note; a measured number or a verdict
+goes in the brief under its milestone. End with one line the owner can paste to start the next
+session.
 
 ## Not here
 
 No tracker, no reviewer seats, no gates beyond the verify command and the owner's look and play, no closing
 records. A small change the owner asks for directly, once a milestone is accepted, is not a
 milestone: build it, run the verify command, commit. When milestones are independent and you want them built in parallel, ask the owner for a
-Workflow rather than coordinating subagents yourself.
+coordinator session (the `coordinate` Skill, where it is installed) rather than coordinating
+subagents yourself.

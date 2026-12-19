@@ -55,7 +55,7 @@ sets it.
 
 ### build
 
-The one process Skill. Starts a build session from a brief in `docs/` or in a design repo the owner names: numbered milestones, each
+One of the two process Skills. Starts a build session from a brief in `docs/` or in a design repo the owner names: numbered milestones, each
 with a done check, built in order from wherever `AGENTS.md` says the work stands. Where the owner's
 play decides a milestone, it opens with a first look: the least that shows its picture, which the
 owner accepts before the rest is built. Each is closed by the done check plus the project's verify
@@ -64,6 +64,9 @@ Kept repos take a branch per ticket and squash locally once the milestone is don
 owner's play where feel matters; throwaways commit on `main`. A wrong brief is fixed in place,
 never guessed around. It replaces a spec → tickets → implement chain with one file the owner
 already writes.
+
+A session started by a coordinator runs the same loop and reports to it: the coordinator keeps the
+`Status:` line and the merge, and the owner plays once, at the end.
 
 **When to use:** at the start of any build session, once the brief exists.
 
@@ -82,6 +85,22 @@ absence claim, or trusting a clean reading from a sandboxed command.
 moments the description names.
 
 [`SKILL.md`](claude-code-gotchas/SKILL.md)
+
+### coordinate
+
+The other process Skill. One session runs a brief's build through build sessions the owner can
+open: it writes each kickoff with a measured reading list, checks each report for what the report
+cannot show, brings the owner one play per milestone, and records the verdict. Each milestone says
+what it starts after (a verdict, a merge, nothing) and which paths it touches, so a build can start
+from the branch the owner is still playing, in its own worktree, and two run side by side only on
+disjoint paths. The owner names every start, one step ahead. User-invoked, and it needs a host
+where one session can start another (the Claude desktop app).
+
+**When to use:** a settled brief with several milestones, when you want to give verdicts and
+nothing else.
+
+[`SKILL.md`](coordinate/SKILL.md) · [`KICKOFF.md`](coordinate/KICKOFF.md), the template for the
+message that starts a build session
 
 ### domain-modeling
 

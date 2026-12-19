@@ -49,10 +49,23 @@ _Avoid_: spec, plan, PRD (all three are what the Brief replaces as separate arti
 Ticket is one unit of a Brief in a kept repo, not the whole).
 
 **Milestone**:
-One numbered unit of work in a Brief, carrying its own Done check. Built in order; a Milestone is
-done when its Done check and the project's Verify command are both green, and where feel matters,
-when the owner has played it.
+One numbered unit of work in a Brief, carrying its own Done check. Built in order, or under a
+Coordinator when its `Starts after:` line is met. A Milestone is done when its Done check and the
+project's Verify command are both green, and where feel matters, when the owner has played it.
 _Avoid_: task, phase, step (a step is one action inside a Milestone).
+
+**Kickoff**:
+The message that starts a build session: which Milestone of which Brief, what to read first, the
+paths it may change, where findings go and what the report holds. A Coordinator sends one; a
+closing session writes one for the owner to paste.
+_Avoid_: brief (the Brief is the file the Kickoff points at), prompt.
+
+**Coordinator**:
+A session that runs one Brief's build through build sessions: it sends each Kickoff, checks each
+report, brings the owner one play per Milestone and keeps the Brief's records. The verdict stays
+the owner's, and the product code stays the build sessions'.
+_Avoid_: orchestrator, delegate (the retired pipeline's delegate answered the owner's stops; a
+Coordinator does not).
 
 **Ticket**:
 A Milestone kept as its own file, `docs/tickets/NN-slug.md`, with a `Status:` line as the only
