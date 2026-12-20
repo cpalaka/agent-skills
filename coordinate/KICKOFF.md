@@ -26,6 +26,10 @@ command and its expected result>. Your port: <n>.
 
 You may change: <the milestone's `Touches:` paths>. <A standing contract, and whose it is.>
 
+Tight loop: `<the cheap check, as a command>`. <A value tuned by reading: where it is read live.>
+Gate, once, at the end: `<the verify command and the done check's commands, narrowed to what
+this milestone changes>`.
+
 Findings go in `<a path in the repo>` on your branch, as you make them. That file takes the place
 of any notes folder named below this kickoff.
 
@@ -42,6 +46,8 @@ check asks for>. Leave running what the owner needs for the play, and say what y
 - **Name sections and line ranges.** Where a milestone needs the lay of a code area, a map file in
   the repo (what each file holds, with line ranges) serves this kickoff and every later one. A
   reading subagent writes it once.
+- **Name the two checks.** The tight-loop command and the gate, each as a command. A done check
+  line with no command gets one here, or goes back to the brief.
 - **Findings stay in the repo.** A host may append a notes folder outside the repo to your kickoff
   (the desktop app did, 2026-12-18); the kickoff names the repo file as the one to use.
 - **Leave the rest to `build`.** Its section for a session a coordinator started already covers

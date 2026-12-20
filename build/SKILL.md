@@ -37,7 +37,7 @@ Start at the first milestone not recorded as done. If it is recorded as partly b
 the first unfinished part its line names, and never rebuild a part recorded as done. A milestone
 recorded as built and awaiting the owner's verdict resumes at step 6 and is not rebuilt. With no
 record in either place, start at milestone 1. Read `git log` as well: a milestone's commits name
-the lines of its done check that are already green.
+the lines of its done check that are already built; step 3 proves them.
 
 ## The loop
 
@@ -50,11 +50,14 @@ For each milestone, in order:
    to open it and the one thing to judge. Their yes starts step 2; anything else is the
    requirement for another first look. The owner corrects on sight, and a wrong picture costs
    least here.
-2. Build the rest. A milestone can outlast one context, and after a compaction only the repo
-   and the brief are whole: commit at each line of the done check that goes green, the
-   milestone and the line in the subject, and put a draft, a measured number or a finding in a
-   file when you make it.
-3. Run its done check and the project's verify command. Both green, or it is not done. A done
+2. Build the rest in a tight loop: after each change, the cheapest check that can go red for
+   it. A milestone can outlast one context, and after a compaction only the repo and the brief
+   are whole: commit at each line of the done check that is built, the milestone and the line
+   in the subject, and put a draft, a measured number or a finding in a file when you make it.
+   A commit here is a save point; the gate is step 3.
+3. The gate: run its done check and the project's verify command once, now that the build is
+   whole. Both green, or it is not done. After a fix, run again what was red, then the verify
+   command. A done
    check's owner play is step 6; everything else in it is green here.
 4. Commit, with the milestone in the subject. Throwaway repos commit on `main`; kept repos
    work on a branch per ticket.

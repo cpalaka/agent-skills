@@ -26,9 +26,14 @@ app's `start_session`).
    - `Starts after:` one of `the verdict on <id>` (its design hangs on that play), `the merge of
      <id>` (it builds on that code), or `nothing`.
    - `Touches:` the paths it may change.
+
+   Read each done check line for how it is shown. A line that does not say gets the cheapest way
+   that can show it, as a command or as the owner's look, written into the brief with the owner.
+   Every line is shown once, at the gate; one that must run earlier names the step it guards.
 4. Ask the owner once: which milestones start now, and the model and effort build sessions run at.
 
-Done when every open milestone carries both lines and the owner has named the first starts.
+Done when every open milestone carries both lines, every done check line says how it is shown, and
+the owner has named the first starts.
 
 ## Starting a build
 
