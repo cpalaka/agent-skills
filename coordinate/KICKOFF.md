@@ -9,7 +9,8 @@ State only: what a stranger needs that the brief does not hold.
 
 - The repos, and the brief's path.
 - What is done and merged, with the main branch's commit.
-- For a handoff, the existing worktree, branch, current tip, last tested commit and what remains.
+- For a handoff, the existing worktree, branch, base, current tip, last tested commit and
+  outstanding checks, services and decisions.
 - What another lane is doing now, and what of its work stays untouched.
 
 ## `prompt`
@@ -29,7 +30,9 @@ detached worktree at that commit, create <branch> there. Report a mismatch befor
 <Setup from AGENTS.md and prerequisite command with expected result.> <Port and browser session
 if used.> <For a handoff, the exact step to resume and the checks still due.>
 
-You may change: <the milestone's `Touches:` paths>. <A standing contract, and whose it is.>
+Change only <expanded `Touches:` paths including findings>. <Standing contracts and owners.>
+<For each shared path, your change, the other writer's change and the integration order.>
+Report actual paths from <base>, including uncommitted work and both ends of moves.
 
 Tight loop: `<the cheap check, as a command>`. <A value tuned by reading: where it is read live.>
 Gate, once, at the end: `<the verify command and the done check's commands, narrowed to what
@@ -48,6 +51,9 @@ I own the brief, verdict record and merge. Stop after the report.
 - **Pin the checkout.** Use skill and brief paths the builder can read from its checkout.
   Give the resolved source commit for a fresh start. On resumption give
   the existing branch tip and keep the original base separately. Omit unused fields.
+- **Assign shared changes before launch.** Include the same agreement in each affected kickoff.
+  For example, "A owns the installation section of README.md. B owns usage. A lands first."
+  Without a clear assignment in the brief, wait for the overlap to land.
 - **Measure the reading list.** `wc -c` each file or section and write the size beside it, with the
   total. 60 KB is a starting default, about a fifth of what unbounded build sessions read before
   their first commit; a repo that has learned a better figure keeps it in its `AGENTS.md`. A list

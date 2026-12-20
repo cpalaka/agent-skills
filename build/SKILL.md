@@ -35,11 +35,28 @@ the brief (with tickets, each ticket's own). The `Status:` line is the only reco
 A repo that still keeps one in a "where the work stands" section of `AGENTS.md` gets it moved
 first: copy each milestone's state into its `Status:` line, then delete the section.
 
-Start at the first milestone not recorded as done. If it is recorded as partly built, resume at
-the first unfinished part its line names, and never rebuild a part recorded as done. A milestone
-recorded as built and awaiting the owner's verdict resumes at step 6 and is not rebuilt. With no
-record in either place, start at milestone 1. Read `git log` as well: a milestone's commits name
-the lines of its done check that are already built; step 3 proves them.
+Start at the first unfinished milestone. Match older wording by meaning (e.g. "not started"
+means `ready`). Check the branch and `git log` for missing details. With no record, start at
+milestone 1. Resume at the first unfinished step. Never rebuild work already done. A green
+build awaiting the owner's verdict resumes at step 6. An accepted one resumes at step 7.
+
+## Status lines
+
+Replace the current line in place. Use `ready`, `building`, `blocked`, `awaiting verdict`,
+`accepted` (merge pending) or `done`. A correction returns to `building`. Keep one next
+action or blocker on an active line. Include branch and `base..tip` once known, and the last
+tested commit if different. Keep the original cut for stacked work.
+
+```markdown
+Status: building | m2-import | c0a124d..81db739 | next test empty inputs | [evidence](#m2-results)
+Status: done | 25ba345 | pass | [evidence](#m2-results)
+```
+
+On completion give the actual landing commit, verdict if applicable and a link to the
+evidence heading. Include kickoff, report and merge times where required. Flag any
+exceptions or remaining follow-ups on the line. Omit unknown or inapplicable fields. Keep
+the full verdict, measurements, tested revisions and findings under the milestone or linked
+from it. Preserve that evidence when shortening a line.
 
 ## The loop
 
@@ -48,10 +65,10 @@ For each milestone, in order:
 1. **First look.** Where the owner's play decides the milestone (step 6), build the least that
    shows its picture before anything else: on screen and playable, with no done check, probe
    or measured number behind it. The brief may name it. Look at it yourself by the project's
-   visual channel, commit it, then stop and hand it to the owner in five lines or fewer: how
-   to open it and the one thing to judge. Their yes starts step 2; anything else is the
-   requirement for another first look. The owner corrects on sight, and a wrong picture costs
-   least here.
+   visual channel, commit it and record the first look pending. Stop and give the owner
+   five lines or fewer on how to open it and the one thing to judge. Their yes starts step 2.
+   Anything else is the requirement for another first look. The owner corrects on sight, and
+   a wrong picture costs least here.
 2. Build the rest in a tight loop: after each change, the cheapest check that can go red for
    it. A milestone can outlast one context, and after a compaction only the repo and the brief
    are whole: commit at each line of the done check that is built, the milestone and the line
@@ -63,17 +80,17 @@ For each milestone, in order:
    check's owner play is step 6; everything else in it is green here.
 4. Commit, with the milestone in the subject. Throwaway repos commit on `main`; kept repos
    work on a branch per ticket.
-5. Update the milestone's `Status:` line in the brief (or the ticket's), naming any part left
-   unbuilt and where to resume.
+5. Update the milestone's `Status:` line in the brief or ticket. A green build is `awaiting
+   verdict` if play is due. Otherwise use `accepted` if a merge remains or `done` if landed.
 6. Where feel matters, stop and hand it to the owner at F5, naming the numbers they can change
    and where those live. Their verdict decides whether the
    milestone is done, and it goes into the brief under that milestone. A rejected milestone goes
-   back to step 1 with the verdict as its requirement; an accepted one gets its step 5 record
-   updated to done. Where the project keeps an outbox to a design repo (`docs/to-design.md`),
-   an accepted milestone also appends its entry there, in the form the file's head gives, in
-   the same commit as the verdict.
-7. Kept repos: squash-merge the branch locally once the milestone is done. Where step 6 applies, that is after the owner's verdict, never
-   before, with the verdict and the `Status:` line committed on the branch first.
+   back to step 1 with the verdict as its requirement. On a pass, update the line as in step 5.
+   Where the project keeps an outbox to a design repo (`docs/to-design.md`), append the
+   accepted milestone's entry in the form the file's head gives, in the verdict commit.
+7. In a kept repo, squash-merge the branch locally after acceptance. Commit the verdict where
+   required and the `Status:` line before merging. Record `done` with the squash commit after
+   landing.
 8. Go on to the next milestone. The `Status:` lines carry the state, so a fresh session
    resumes as well as this one.
 
@@ -96,8 +113,12 @@ If only the owner's verdict is pending, report the existing build for play witho
 
 - Step 1: build the first look, judge it yourself against the brief, commit it and go on.
 - Steps 2 to 4 as written, on the assigned branch. Write measurements and findings as you
-  make them. If a required change falls outside the allowed paths, report it to the coordinator
-  before expanding scope.
+  make them. Respect the assigned part of each shared path. Stop and report a needed change
+  outside your assignment before making it. Stage by explicit path.
+- At each report, list the actual changes from the assigned base to your tip
+  (`git diff --name-status --no-renames <base> <tip> --`) and any outstanding work
+  (`git status --porcelain=v1 -uall --no-renames`). Include new files, deletions and
+  both ends of moves. Identify your changes within shared files and flag any deviation.
 - Before the gate and the report, account for any corrections received. Respect the kickoff's
   exclusive checks. Say when the last such job has ended, including any follow-up run.
 - Steps 5 and 7 are the coordinator's: the `Status:` line, the verdict's record and the merge.
@@ -119,15 +140,16 @@ kept repo names the branch for the run, not for a ticket).
 
 - For each milestone in order, do steps 2 to 5. Commit the `Status:` line with
   the milestone. Skip steps 1, 6 and 7: the owner is not there to look.
-- Step 5 records a milestone with no owner play as done, and one with an owner play as **built,
-  awaiting verdict**.
+- Step 5 records a milestone with no owner play as `accepted` pending the run's merge,
+  and one with an owner play as `awaiting verdict`.
 - At the end, hand over one list: each play that is waiting, by milestone, with the numbers worth
   changing. That list is the session's closing line.
 - A rejected milestone is fixed on the same branch, with the verdict as its requirement. Then
   re-run the done check of every later milestone, and the verify command, because they were built
   on top of it; one that goes red is reopened.
 - Squash-merge the branch once every waiting verdict is accepted, with the milestones it covers
-  in the subject. A run with no play waiting is squash-merged at its end.
+  in the subject. A run with no play waiting is squash-merged at its end. Record each
+  milestone as `done` with that landing commit.
 
 ## Ending a session
 

@@ -41,7 +41,10 @@ Use the host's way of starting and hearing from a build session.
    Every line is shown once, at the gate; one that must run earlier names the step it guards.
 4. Check for `build/SKILL.md` under the builder's host skill directory (`~/.claude/skills` or
    `~/.agents/skills`) or its project skills. If missing, flag the missing Skill before launch.
-   Check access to the brief's records. Ask once for any missing choices about starts, model
+   Follow that Skill's **Status lines** section for the brief. Check access to the brief's
+   records. If the project's `AGENTS.md` specifies outcome recording, follow its instructions
+   from kickoff through review, corrections and landing. The brief alone determines progress.
+   Ask once for any missing choices about starts, model
    and effort, together with any permission the host needs to launch and contact the sessions.
 
 Done when every open milestone carries both lines, every done check line says how it is shown, and
@@ -52,15 +55,19 @@ the owner has named the first starts.
 - A milestone starts when its `Starts after:` is met and the owner has named it.
 - **Stacked.** A milestone waiting only on a merge may start from the reported branch once
   its gate is green, while the owner plays it. A verdict dependency still waits for the verdict.
-- **Side by side.** Expand inherited `Touches:` and include scripts, docs and findings.
-  Run disjoint builds together. Where the brief explicitly allows shared paths, name who owns
-  each change and which branch integrates second. Otherwise serialize the overlap.
+- **Before every launch**, compare `Touches:` with every other unmerged assignment in the repo,
+  including builds awaiting play. Expand inherited paths, directories and globs, including
+  scripts, docs and findings. Account for possible new files and moves. Run disjoint work
+  together. For any overlap the brief must assign a distinct change to each writer and give
+  the integration order. Put that agreement in both kickoffs. If missing or ambiguous,
+  serialize the work. A clean Git merge cannot grant ownership.
 - Reserve separate ports and browser sessions. Schedule exclusive checks across all lanes,
   including your own checks and any clones outside a shared lock. Wait for the session to
   release the machine, including follow-up runs.
 - Give each build session a worktree from the main branch or, for a stacked start, the reported
-  branch. Resolve the source commit before launch. Record the actual base and branch with the
-  milestone's `Status:` once the start is confirmed. Keep the original cut for a stacked rebase.
+  branch. Resolve the source commit before launch. On confirmation record `building`, the
+  actual branch, base and next action on the milestone's `Status:` line. Keep the original
+  cut for a stacked rebase.
 - A fresh worktree holds nothing git ignores: dependencies, local settings, baseline shots. The
   repo's `AGENTS.md` says how to set one up; where it is silent, find out once and write it there.
 - Write the kickoff from [`KICKOFF.md`](KICKOFF.md), read again at each kickoff.
@@ -68,38 +75,55 @@ the owner has named the first starts.
 
 ## On a report
 
-1. Distinguish a question, partial report or background job from a completed gate. Check the
-   reported branch and commit against Git, the diff against `Touches:`, the shots with your own
-   eyes and one independent reading where a number decides. Accept quoted output for the tree
-   it tested. Resolve missing evidence and scope changes before asking for a verdict.
-   If work remains, record what is pending and resume that session when it can proceed.
-   Ask the owner only for decisions needed now. Defer the play and verdict until the gate passes.
-2. Start only eligible work the owner named for this report. If the host refuses a start on a
+1. Distinguish a question, partial report or background job from a completed gate. Verify the
+   branch and tip against Git. From the assigned base (new base after a verified rebase), run
+   `git diff --name-status --no-renames <base> <tip> --` and inspect
+   `git status --porcelain=v1 -uall --no-renames` in the builder's worktree. Compare actual
+   paths, including additions, deletions and both ends of moves, against the kickoff and other
+   unmerged work. Read the diff in each shared file against its assigned changes. Stop on
+   unexplained edits or overlap. Have the builder correct them or settle revised scope and
+   order with the owner before proceeding. Recheck after any change.
+2. Check the shots with your own eyes and take one independent reading where a number decides.
+   Accept quoted output for the tree it tested. Record the tip, pending work or blocker and
+   next action. Resume that session when it can proceed. Ask the owner only for decisions
+   needed now. Only a complete green report within scope moves to `awaiting verdict`.
+3. Start only eligible work the owner named for this report. If the host refuses a start on a
    report turn, propose a card where supported or use the owner's next message.
-3. Tell the owner what was built, in two lines; how to play it (the command, the addresses, what
-   to judge at each); and the open points. A session's claim is passed on as the session's. A
-   conclusion you draw from a report is checked in the repo first, or given as an inference.
-4. End with one question whose first answer carries the verdict and the starts, one step ahead:
-   "Pass; start <next>; start <the one after> when <next> reports."
+4. Tell the owner what was built in two lines, how to play it (command, addresses and what
+   to judge) and the open points. Attribute the session's claims. Check your own conclusions
+   in the repo first or mark them as inferences.
+5. End with one question whose first answer carries the verdict and the starts, one step ahead.
+   "Pass. Start <next> and start <the one after> when <next> reports."
 
 ## On the verdict
 
-- **A pass.** Record the verdict and update `Status:` by explicit path. If the merge must wait,
-  say what remains. Before merging, confirm the reviewed tip and keep unrelated edits and
-  staged files out of the squash. If main moved, compare the proposed tree with the tested
-  tree. Have the builder resolve conflicts and check affected work on the integrated tree
-  under the brief's gate rules.
-  Squash-merge from the main checkout in start order unless the owner sets another order.
-  Record the actual merge commit and any trap in the brief. Commit the records by explicit
-  path. Then start what the owner named.
-- **A stacked branch after that merge** still carries the commits of the branch under it. Once
-  its session has reported and its worktree is clean, rebase it once before its own merge with
-  `git -C <its worktree> rebase --onto main <original cut commit>`. Run the verify command there
-  and record the new tip. If the parent correction changes the play, show it before merging.
-- **A correction.** It goes as a message to the session that built the milestone, which holds the
-  context. A session stacked on it hears of the fix at its next report and rebases the same way.
+- **A pass.** Record the verdict and `accepted` by explicit path. Give the remaining step if
+  integration must wait. Respect the agreed order for shared changes. Otherwise use start
+  order unless the owner sets another order.
+- **A correction.** Return to `building` and send the requirement to the same session. Tell any
+  session stacked on it about the fix at its next report.
 - **A verdict that changes a later milestone's design.** Fix the brief in place first. Tell the
   owner which running session it overtakes, and ask whether to stop it.
+
+## Before each squash
+
+1. For a stacked branch whose parent has landed, wait for its report and a clean worktree.
+   Rebase it once with `git -C <its worktree> rebase --onto main <original cut commit>`.
+   Record the new base and tip, repeat the scope check and run the verify command there.
+   If the parent correction changes the play, show it before merging.
+2. Pin the current main commit and the reviewed tip. Confirm the branch still points there.
+   Run `git merge-tree --write-tree <main-commit> <tip>`. This leaves refs, index and
+   worktree alone. Only exit 0 gives a usable tree. On exit 1 send the conflicts to the
+   builder. On any other failure stop and resolve the error. Repeat report checks and
+   the trial after a fix or if either commit changes.
+3. Inspect `git diff --no-renames <main-commit> <tree> --` for actual paths and shared changes
+   against ownership again. Compare the result with the tested tree. Have the builder check
+   affected work on the integrated tree under the brief's gate rules. Resolve discrepancies
+   before merging.
+4. Squash-merge the reviewed tip from a clean main checkout. Confirm the staged tree matches
+   the trial with `git write-tree` before committing. Stop on any mismatch. Record `done` with
+   the actual squash commit and link to the evidence. Commit the records by explicit path.
+   Then start what the owner named.
 
 ## Other lanes
 
