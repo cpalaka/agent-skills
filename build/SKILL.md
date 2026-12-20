@@ -6,7 +6,9 @@ description: Build a project from its brief, one milestone at a time. Use when a
 # Build from the brief
 
 You are starting a build session. The brief is the spec and the task list. Nothing else is. You
-report to whoever started the session: the owner, or a coordinator session whose kickoff says so.
+report to whoever started the session. If a coordinator sent the kickoff, read
+[Started by a coordinator](#started-by-a-coordinator) first. Its instructions take precedence
+over the owner-started loop, including where to commit and who writes the brief.
 
 ## The brief
 
@@ -83,22 +85,32 @@ not appended below.
 
 The coordinator stands where the owner stands in the loop, and it keeps the brief's records. Its
 kickoff names your milestone, what to read first, the paths you may change and the file your
-findings go in. Build that one milestone.
+findings go in. Build that one milestone. Use only the assigned worktree for edits, commands
+and commits. Check its root, branch and HEAD against the kickoff before editing. If the host
+left a fresh worktree detached at the expected commit, create the assigned branch there. Report
+any other mismatch. Leave the coordinator's checkout and the brief alone.
+
+On a handoff, reconcile the kickoff with the branch's commits, working tree and findings.
+Resume at the first unfinished step. Collect any pending check's result before repeating it.
+If only the owner's verdict is pending, report the existing build for play without rebuilding.
 
 - Step 1: build the first look, judge it yourself against the brief, commit it and go on.
-- Steps 2 to 4 as written, with each measured number and each finding in the findings file when
-  you make it.
+- Steps 2 to 4 as written, on the assigned branch. Write measurements and findings as you
+  make them. If a required change falls outside the allowed paths, report it to the coordinator
+  before expanding scope.
+- Before the gate and the report, account for any corrections received. Respect the kickoff's
+  exclusive checks. Say when the last such job has ended, including any follow-up run.
 - Steps 5 and 7 are the coordinator's: the `Status:` line, the verdict's record and the merge.
-- Step 6 is your report, and it ends your turn. In order: the branch and the commit; each line of
-  the done check with its output; what was not run; how the owner plays it (the command, the
-  addresses, what to judge at each); what the brief got wrong. End there: the reader is a session,
-  and it decides what comes next.
+- Step 6 ends the turn. Report the branch and commit, then each done check line with its
+  output and what was skipped or is still running. Identify the tested tree and any changes
+  since the checks. Give the play command, addresses and what to judge, then any gaps in the
+  brief. Name the findings file, any running services and the next unfinished step, if any.
+  The coordinator decides what comes next.
 - A brief that is wrong or silent goes into the report; the coordinator fixes the brief.
 - A question you cannot settle: commit what you have and end your turn with the question as your
-  report. The coordinator reads a message when your turn ends, and you read its answer the same
-  way.
-- A correction after the owner's verdict arrives as a message to this session. It is the
-  requirement for another pass through steps 2 to 6.
+  report. Delivery can wait until the end of a turn.
+- Treat a correction from the coordinator as the requirement for another pass through steps
+  2 to 4 and 6 on this branch. Step 5 remains the coordinator's. Stop after the report.
 
 ## Unattended runs
 

@@ -11,8 +11,17 @@ per milestone. You write kickoffs, check reports and keep the brief's records; t
 write the product. The owner's verdict closes a milestone, and you start only what the owner has
 named.
 
-This needs a host where one session starts another and is woken by its report (the Claude desktop
-app's `start_session`).
+Use the host's way of starting and hearing from a build session.
+
+- **Claude desktop.** Use `start_session` with fresh context, `use_worktree`, `source_branch`,
+  the milestone's branch name and the chosen model and effort. Send the kickoff in its
+  `background` and `prompt` fields. Use `wake_when_done` where available. After starting
+  the other lanes, end your turn when the host will wake you. A proposed card still needs the
+  owner's click. A message to a running session may wait until its turn ends.
+- **Codex.** Read [CODEX.md](CODEX.md) before the first start. It covers worktree chats,
+  explicit waits and follow-ups. Use the same kickoff and the same division of work.
+- If neither route is available, prepare the kickoff for a separate session the owner can open.
+  Say what remains manual. Keep the main checkout for coordination.
 
 ## Before the first start
 
@@ -30,7 +39,10 @@ app's `start_session`).
    Read each done check line for how it is shown. A line that does not say gets the cheapest way
    that can show it, as a command or as the owner's look, written into the brief with the owner.
    Every line is shown once, at the gate; one that must run earlier names the step it guards.
-4. Ask the owner once: which milestones start now, and the model and effort build sessions run at.
+4. Check for `build/SKILL.md` under the builder's host skill directory (`~/.claude/skills` or
+   `~/.agents/skills`) or its project skills. If missing, flag the missing Skill before launch.
+   Check access to the brief's records. Ask once for any missing choices about starts, model
+   and effort, together with any permission the host needs to launch and contact the sessions.
 
 Done when every open milestone carries both lines, every done check line says how it is shown, and
 the owner has named the first starts.
@@ -38,29 +50,32 @@ the owner has named the first starts.
 ## Starting a build
 
 - A milestone starts when its `Starts after:` is met and the owner has named it.
-- **Stacked:** one that waits on a merge may start from the branch of the session that just
-  reported, while the owner plays that session's work.
-- **Side by side:** two build at once only when their `Touches:` paths are disjoint.
-- Every build session gets its own worktree, cut from the branch it builds on (`use_worktree`,
-  `source_branch`): the main branch, or for a stacked start the reported branch. The main checkout
-  stays on the main branch, yours. For a stacked start, write the commit it was cut from beside
-  the milestone's `Status:` line (`git rev-parse <the reported branch>`).
+- **Stacked.** A milestone waiting only on a merge may start from the reported branch once
+  its gate is green, while the owner plays it. A verdict dependency still waits for the verdict.
+- **Side by side.** Expand inherited `Touches:` and include scripts, docs and findings.
+  Run disjoint builds together. Where the brief explicitly allows shared paths, name who owns
+  each change and which branch integrates second. Otherwise serialize the overlap.
+- Reserve separate ports and browser sessions. Schedule exclusive checks across all lanes,
+  including your own checks and any clones outside a shared lock. Wait for the session to
+  release the machine, including follow-up runs.
+- Give each build session a worktree from the main branch or, for a stacked start, the reported
+  branch. Resolve the source commit before launch. Record the actual base and branch with the
+  milestone's `Status:` once the start is confirmed. Keep the original cut for a stacked rebase.
 - A fresh worktree holds nothing git ignores: dependencies, local settings, baseline shots. The
   repo's `AGENTS.md` says how to set one up; where it is silent, find out once and write it there.
 - Write the kickoff from [`KICKOFF.md`](KICKOFF.md), read again at each kickoff.
-- Start beside it whatever the brief allows in another lane. Then end your turn: the host wakes
-  you when the session reports.
-
-A message to a running session is read when its turn ends, and so is its reply (seen 2026-12-18).
-Send one only where the answer can wait that long.
+- Start the other named, eligible lanes. Follow the host's instructions above for receiving reports.
 
 ## On a report
 
-1. Check what the report cannot show: the diff's scope against `Touches:`; the shots, with your
-   own eyes; one reading taken independently where a number decides. A check whose output the
-   report quotes stands as run.
-2. Start a milestone the owner named for this report. If the host refuses a start on a turn that a
-   report began, propose it as a card the owner clicks, or start it on the owner's next message.
+1. Distinguish a question, partial report or background job from a completed gate. Check the
+   reported branch and commit against Git, the diff against `Touches:`, the shots with your own
+   eyes and one independent reading where a number decides. Accept quoted output for the tree
+   it tested. Resolve missing evidence and scope changes before asking for a verdict.
+   If work remains, record what is pending and resume that session when it can proceed.
+   Ask the owner only for decisions needed now. Defer the play and verdict until the gate passes.
+2. Start only eligible work the owner named for this report. If the host refuses a start on a
+   report turn, propose a card where supported or use the owner's next message.
 3. Tell the owner what was built, in two lines; how to play it (the command, the addresses, what
    to judge at each); and the open points. A session's claim is passed on as the session's. A
    conclusion you draw from a report is checked in the repo first, or given as an inference.
@@ -69,13 +84,18 @@ Send one only where the answer can wait that long.
 
 ## On the verdict
 
-- **A pass.** Record the verdict under the milestone and set its `Status:` line, committed by
-  explicit path. Squash-merge the branch from the main checkout, in the order the milestones
-  started. Add any trap the milestone
-  found to the brief's facts. Then start what the owner named.
-- **A stacked branch after that merge** still carries the commits of the branch under it. Before
-  its own merge, once its session has reported: `git -C <its worktree> rebase --onto main <the
-  commit recorded at its start>`, then the verify command there.
+- **A pass.** Record the verdict and update `Status:` by explicit path. If the merge must wait,
+  say what remains. Before merging, confirm the reviewed tip and keep unrelated edits and
+  staged files out of the squash. If main moved, compare the proposed tree with the tested
+  tree. Have the builder resolve conflicts and check affected work on the integrated tree
+  under the brief's gate rules.
+  Squash-merge from the main checkout in start order unless the owner sets another order.
+  Record the actual merge commit and any trap in the brief. Commit the records by explicit
+  path. Then start what the owner named.
+- **A stacked branch after that merge** still carries the commits of the branch under it. Once
+  its session has reported and its worktree is clean, rebase it once before its own merge with
+  `git -C <its worktree> rebase --onto main <original cut commit>`. Run the verify command there
+  and record the new tip. If the parent correction changes the play, show it before merging.
 - **A correction.** It goes as a message to the session that built the milestone, which holds the
   context. A session stacked on it hears of the fix at its next report and rebases the same way.
 - **A verdict that changes a later milestone's design.** Fix the brief in place first. Tell the
@@ -89,12 +109,20 @@ beside a build session.
 
 ## Your own context
 
-The brief is your memory: a verdict, a measured number or a trap goes into it when it is made.
-After a compaction, read the brief's `Status:` lines and the host's list of linked sessions before
-acting. Reading wider than a file or two goes to a subagent with one or two questions.
+Keep each `Status:` current. Replace a superseded next action in place. Put lasting measurements,
+verdicts and traps under the milestone and link to detailed findings on the branch.
+
+After compaction or a change of host, reconcile the brief, live sessions, worktrees and Git
+before acting. For a handoff, confirm the old writer has stopped. Give the replacement the same
+branch and findings, last tested commit, checks still due, running services and next decision.
+Resume at the unfinished step. A build awaiting the owner's verdict stays there. A background
+job that is still running needs its result collected once. Reading wider than a file or two
+goes to a reading subagent with one or two questions where available.
 
 ## Closing the run
 
 When the brief's milestones are done, or the owner stops: for each session you started, its branch
-merged or named as open in the brief, its dev server stopped, its worktree removed or named, and
-any note it left outside the repos moved into the repo it describes.
+merged or named as open in the brief, its dev server and browsers stopped, and any note it left
+outside the repos moved into the repo it describes. Check that commits and evidence are retained
+before removing a worktree or archiving its chat. Leave a dirty or busy worktree in place and
+name it. Never force removal.

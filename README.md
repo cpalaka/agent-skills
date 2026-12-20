@@ -56,10 +56,10 @@ sets it.
 ### build
 
 One of the two process Skills. Starts a build session from a brief in `docs/` or in a design repo the owner names: numbered milestones, each
-with a done check, built in order from wherever `AGENTS.md` says the work stands. Where the owner's
+with a done check, built in order from the brief's `Status:` lines. Where the owner's
 play decides a milestone, it opens with a first look: the least that shows its picture, which the
 owner accepts before the rest is built. Each is closed by the done check plus the project's verify
-command, committed at each green line of the done check with the milestone in the subject.
+command. Each completed line gets a save point with the milestone in the commit subject.
 Kept repos take a branch per ticket and squash locally once the milestone is done, after the
 owner's play where feel matters; throwaways commit on `main`. A wrong brief is fixed in place,
 never guessed around. It replaces a spec → tickets → implement chain with one file the owner
@@ -79,14 +79,16 @@ open: it writes each kickoff with a measured reading list, checks each report fo
 cannot show, brings the owner one play per milestone, and records the verdict. Each milestone says
 what it starts after (a verdict, a merge, nothing) and which paths it touches, so a build can start
 from the branch the owner is still playing, in its own worktree, and two run side by side only on
-disjoint paths. The owner names every start, one step ahead. User-invoked, and it needs a host
-where one session can start another (the Claude desktop app).
+disjoint paths unless the brief assigns the overlap. The owner names every start, one step ahead.
+Invoke `/coordinate` in Claude desktop or `$coordinate` in Codex with both Skills installed.
+For Codex desktop, explicitly request the worktree chats and authorize follow-ups for the
+named starts.
 
 **When to use:** a settled brief with several milestones, when you want to give verdicts and
 nothing else.
 
 [`SKILL.md`](coordinate/SKILL.md) · [`KICKOFF.md`](coordinate/KICKOFF.md), the template for the
-message that starts a build session
+message that starts a build session · [Codex session handling](coordinate/CODEX.md)
 
 ### domain-modeling
 
