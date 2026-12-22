@@ -39,7 +39,17 @@ Use the host's way of starting and hearing from a build session.
    Read each done check line for how it is shown. A line that does not say gets the cheapest way
    that can show it, as a command or as the owner's look, written into the brief with the owner.
    Every line is shown once, at the gate; one that must run earlier names the step it guards.
-4. Check for `build/SKILL.md` under the builder's host skill directory (`~/.claude/skills` or
+4. Budget each gate at ten minutes. Write the expected minutes beside every check, from the
+   repo's run log or its last run, or `unmeasured`. Over ten, settle with the owner which checks
+   are cut, which are narrowed (one backend, the cases the change can reach), and which stay with
+   the decision they serve written beside them.
+
+   A cost reading (frame, compile or load time) is marked `after the report` and is outside the
+   gate. You take it once, when nothing else is using the machine, on the reported tip or on main
+   after the landing. The landing and the next start go ahead without it, and a missed bound goes
+   to the owner as a finding. Where cost is what the milestone is for, its reading stays in the
+   gate, as one clean run.
+5. Check for `build/SKILL.md` under the builder's host skill directory (`~/.claude/skills` or
    `~/.agents/skills`) or its project skills. If missing, flag the missing Skill before launch.
    Follow that Skill's **Status lines** section for the brief. Check access to the brief's
    records. If the project's `AGENTS.md` specifies outcome recording, follow its instructions
@@ -47,18 +57,21 @@ Use the host's way of starting and hearing from a build session.
    Ask once for any missing choices about starts, model
    and effort, together with any permission the host needs to launch and contact the sessions.
 
-Done when every open milestone carries both lines, every done check line says how it is shown, and
-the owner has named the first starts.
+Done when every open milestone carries both lines, every done check line says how it is shown and
+what it takes, every gate is inside its budget or says why not, and the owner has named the first
+starts.
 
 ## Starting a build
 
 - A milestone starts when its `Starts after:` is met and the owner has named it.
 - **Stacked.** A milestone waiting only on a merge may start from the reported branch once
   its gate is green, while the owner plays it. A verdict dependency still waits for the verdict.
+  The parent lands first, and a correction to it reaches the child by the rebase before the
+  child's squash.
 - **Before every launch**, compare `Touches:` with every other unmerged assignment in the repo,
-  including builds awaiting play. Expand inherited paths, directories and globs, including
-  scripts, docs and findings. Account for possible new files and moves. Run disjoint work
-  together. For any overlap the brief must assign a distinct change to each writer and give
+  including builds awaiting play and leaving out a stacked start's own parent. Expand
+  inherited paths, directories and globs, including scripts, docs and findings. Account for
+  possible new files and moves. Run disjoint work together. For any overlap the brief must assign a distinct change to each writer and give
   the integration order. Put that agreement in both kickoffs. If missing or ambiguous,
   serialize the work. A clean Git merge cannot grant ownership.
 - Reserve separate ports and browser sessions. Schedule exclusive checks across all lanes,
@@ -75,9 +88,12 @@ the owner has named the first starts.
 
 ## On a report
 
-1. Distinguish a question, partial report or background job from a completed gate. Verify the
-   branch and tip against Git. From the assigned base (new base after a verified rebase), run
-   `git diff --name-status --no-renames <base> <tip> --` and inspect
+1. Distinguish a question, partial report or background job from a completed gate. When an
+   interim note tells of a red check, have the builder name its cause before the whole check
+   runs again.
+
+   Verify the branch and tip against Git. From the assigned base (new base after a verified
+   rebase), run `git diff --name-status --no-renames <base> <tip> --` and inspect
    `git status --porcelain=v1 -uall --no-renames` in the builder's worktree. Compare actual
    paths, including additions, deletions and both ends of moves, against the kickoff and other
    unmerged work. Read the diff in each shared file against its assigned changes. Stop on
@@ -94,6 +110,7 @@ the owner has named the first starts.
    in the repo first or mark them as inferences.
 5. End with one question whose first answer carries the verdict and the starts, one step ahead.
    "Pass. Start <next> and start <the one after> when <next> reports."
+6. Take the readings marked `after the report` when the machine is next free.
 
 ## On the verdict
 

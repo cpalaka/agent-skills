@@ -75,8 +75,13 @@ For each milestone, in order:
    in the subject, and put a draft, a measured number or a finding in a file when you make it.
    A commit here is a save point; the gate is step 3.
 3. The gate: run its done check and the project's verify command once, now that the build is
-   whole. Both green, or it is not done. After a fix, run again what was red, then the verify
-   command. A done
+   whole, each as the kickoff or the brief writes it. A second backend, a second platform or a
+   wider set of cases runs where it is named there. Both green, or it is not done.
+
+   On a red, rerun the failing case alone until you can name the cause: your change, a stale
+   baseline, or another program using the machine. The whole check runs again only then. A cause
+   still unnamed after three such reruns, or one whose fix is outside your paths, is a question
+   for whoever started you. After a fix, run again what was red, then the verify command. A done
    check's owner play is step 6; everything else in it is green here.
 4. Commit, with the milestone in the subject. Throwaway repos commit on `main`; kept repos
    work on a branch per ticket.

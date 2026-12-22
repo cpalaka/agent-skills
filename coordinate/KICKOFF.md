@@ -35,8 +35,10 @@ Change only <expanded `Touches:` paths including findings>. <Standing contracts 
 Report actual paths from <base>, including uncommitted work and both ends of moves.
 
 Tight loop: `<the cheap check, as a command>`. <A value tuned by reading: where it is read live.>
-Gate, once, at the end: `<the verify command and the done check's commands, narrowed to what
-this milestone changes>`. <Which checks need exclusive use and how to claim and release it.>
+Gate, once, at the end, about <total> minutes: `<the verify command and the done check's
+commands, narrowed to what this milestone changes, each with its exact flags and minutes>`.
+Run them as written. <Which checks need exclusive use and how to claim and release it.>
+<Mine, after your report: the readings the brief marks so, by name.>
 
 Findings go in `<a path in the repo>` on your branch, as you make them. That file takes the place
 of any notes folder named below this kickoff.
@@ -62,7 +64,8 @@ I own the brief, verdict record and merge. Stop after the report.
   the repo (what each file holds, with line ranges) serves this kickoff and every later one. A
   reading subagent writes it once.
 - **Name the two checks.** The tight-loop command and the gate, each as a command. A done check
-  line with no command gets one here, or goes back to the brief.
+  line with no command gets one here, or goes back to the brief. Where one part of a battery needs
+  a second backend, name that part's own command: a flag on the whole battery runs all of it twice.
 - **Findings stay in the repo.** A host may append a notes folder outside the repo to your kickoff
   (the desktop app did, 2026-12-18); the kickoff names the repo file as the one to use.
 - **Leave the rest to `build`.** Its section for a session a coordinator started already covers
