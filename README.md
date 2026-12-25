@@ -75,8 +75,9 @@ A session started by a coordinator runs the same loop and reports to it: the coo
 ### coordinate
 
 The other process Skill. One session runs a brief's build through build sessions the owner can
-open: it writes each kickoff with a measured reading list, checks each report for what the report
-cannot show, brings the owner one play per milestone, and records the verdict. Each milestone says
+open, or through subagents in worktrees of their own: it writes each kickoff with a measured reading
+list, checks each report for what the report cannot show, brings the owner one play per milestone,
+and records the verdict. Code judged by look, motion or input is reviewed before the play. Each milestone says
 what it starts after (a verdict, a merge, nothing) and which paths it touches, so a build can start
 from the branch the owner is still playing, in its own worktree, and two run side by side only on
 disjoint paths unless the brief assigns the overlap. The owner names every start, one step ahead.
@@ -88,7 +89,8 @@ named starts.
 nothing else.
 
 [`SKILL.md`](coordinate/SKILL.md) · [`KICKOFF.md`](coordinate/KICKOFF.md), the template for the
-message that starts a build session · [Codex session handling](coordinate/CODEX.md)
+message that starts a build session · [Codex session handling](coordinate/CODEX.md) ·
+[subagents, reading ahead and reviews](coordinate/SUBAGENTS.md)
 
 ### domain-modeling
 

@@ -165,7 +165,8 @@ session.
 
 ## Not here
 
-No tracker, no reviewer seats, no gates beyond the verify command and the owner's look and play, no closing
+No tracker, no reviewer seats of your own (a coordinator may have your finished code reviewed and
+send you the faults), no gates beyond the verify command and the owner's look and play, no closing
 records. A small change the owner asks for directly, once a milestone is accepted, is not a
 milestone: build it, run the verify command, commit. When milestones are independent and you want them built in parallel, ask the owner for a
 coordinator session (the `coordinate` Skill, where it is installed) rather than coordinating

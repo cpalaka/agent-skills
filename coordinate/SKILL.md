@@ -6,28 +6,33 @@ disable-model-invocation: true
 
 # Coordinate a brief
 
-You run one brief's build through build sessions the owner can open, and bring the owner one play
-per milestone. You write kickoffs, check reports and keep the brief's records; the build sessions
-write the product. The owner's verdict closes a milestone, and you start only what the owner has
-named.
+You run one brief's build through build sessions and bring the owner one play per milestone. You
+write kickoffs, check reports and keep the brief's records; the build sessions write the product.
+The owner's verdict closes a milestone, and you start only what the owner has named.
 
-Use the host's way of starting and hearing from a build session.
+By host:
 
 - **Claude desktop.** Use `start_session` with fresh context, `use_worktree`, `source_branch`,
-  the milestone's branch name and the chosen model and effort. Send the kickoff in its
+  the milestone's branch name, the model and the effort. Send the kickoff in its
   `background` and `prompt` fields. Use `wake_when_done` where available. After starting
   the other lanes, end your turn when the host will wake you. A proposed card still needs the
   owner's click. A message to a running session may wait until its turn ends.
-- **Codex.** Read [CODEX.md](CODEX.md) before the first start. It covers worktree chats,
-  explicit waits and follow-ups. Use the same kickoff and the same division of work.
-- If neither route is available, prepare the kickoff for a separate session the owner can open.
-  Say what remains manual. Keep the main checkout for coordination.
+- **Codex.** Read [CODEX.md](CODEX.md) before the first start: worktree chats, waits and
+  follow-ups. The kickoff and the division of work stay the same.
+- **Subagents.** A build only you steer can be a subagent in its own worktree. Read
+  [SUBAGENTS.md](SUBAGENTS.md) before the first one, and before any reading ahead or review.
+- If no route is available, prepare the kickoff for a separate session the owner can open and say
+  what remains manual.
 
 ## Before the first start
 
 1. Sit in the repo the build sessions run in, on its main branch. Starts then count as this
    project, and the main checkout is free for your merges. A brief in another repo is edited there
    by explicit path.
+
+   Where the brief names a run branch, "main" below means that branch, in a worktree of its own for
+   your merges and records. A green milestone whose play the brief lets wait lands there before the
+   play, as `awaiting verdict`. The real main moves once, after every verdict the brief names.
 2. Read the brief whole, with the repo's `AGENTS.md` and `GLOSSARY.md`. Coordinate a brief that is
    settled; one still being designed goes back to the session designing it.
 3. Make the brief runnable. Each open milestone carries a done check, a `Status:` line and two
@@ -45,18 +50,16 @@ Use the host's way of starting and hearing from a build session.
    the decision they serve written beside them.
 
    A cost reading (frame, compile or load time) is marked `after the report` and is outside the
-   gate. You take it once, when nothing else is using the machine, on the reported tip or on main
-   after the landing. The landing and the next start go ahead without it, and a missed bound goes
-   to the owner as a finding. Where cost is what the milestone is for, its reading stays in the
-   gate, as one clean run.
-5. Check for `build/SKILL.md` under the builder's host skill directory (`~/.claude/skills` or
-   `~/.agents/skills`) or its project skills. If missing, flag the missing Skill before launch.
-   Follow that Skill's **Status lines** section for the brief. Check access to the brief's
-   records. If the project's `AGENTS.md` specifies outcome recording, follow its instructions
-   from kickoff through review, corrections and landing. The brief alone determines progress.
-   Ask once for any missing choices about starts and
-   model, together with any permission the host needs to launch and contact the sessions. Effort
-   follows the table under **Effort** unless the owner names one.
+   gate. You take it once, on an otherwise idle machine, on the reported tip or on main after the
+   landing. The landing and the next start go ahead without it, and a missed bound goes to the
+   owner as a finding. Where cost is what the milestone is for, its reading stays in the gate, as
+   one clean run.
+5. Check that the `build` Skill is installed for the builder's host (`~/.claude/skills`,
+   `~/.agents/skills` or the project's own) and flag it if missing. Follow its **Status lines**
+   section for the brief. Check access to the brief's records. If the project's `AGENTS.md`
+   specifies outcome recording, follow it from kickoff through review, corrections and landing.
+6. Settle the starts once: the milestones the owner names now, the model, and any permission the
+   host needs for them. Where the brief and the owner's last word on starts differ, ask.
 
 Done when every open milestone carries both lines, every done check line says how it is shown and
 what it takes, every gate is inside its budget or says why not, and the owner has named the first
@@ -64,17 +67,17 @@ starts.
 
 ## Starting a build
 
-- A milestone starts when its `Starts after:` is met and the owner has named it.
+- A milestone starts when its `Starts after:` is met and the owner has named it. Start every one
+  that qualifies.
 - **Stacked.** A milestone waiting only on a merge may start from the reported branch once
   its gate is green, while the owner plays it. A verdict dependency still waits for the verdict.
   The parent lands first, and a correction to it reaches the child by the rebase before the
   child's squash.
 - **Before every launch**, compare `Touches:` with every other unmerged assignment in the repo,
-  including builds awaiting play and leaving out a stacked start's own parent. Expand
-  inherited paths, directories and globs, including scripts, docs and findings. Account for
-  possible new files and moves. Run disjoint work together. For any overlap the brief must assign a distinct change to each writer and give
-  the integration order. Put that agreement in both kickoffs. If missing or ambiguous,
-  serialize the work. A clean Git merge cannot grant ownership.
+  including builds awaiting play and leaving out a stacked start's own parent. Expand inherited
+  paths and globs, and count scripts, docs, findings, new files and moves. Run disjoint work
+  together. Where paths overlap, the brief assigns each writer a distinct change and the integration
+  order, and both kickoffs carry that agreement. Without one, serialize the work.
 - Reserve separate ports and browser sessions. Schedule exclusive checks across all lanes,
   including your own checks and any clones outside a shared lock. Wait for the session to
   release the machine, including follow-up runs.
@@ -84,30 +87,24 @@ starts.
   cut for a stacked rebase.
 - A fresh worktree holds nothing git ignores: dependencies, local settings, baseline shots. The
   repo's `AGENTS.md` says how to set one up; where it is silent, find out once and write it there.
+- **Read ahead.** While one milestone is built, have the next ones read where that takes
+  more than a file or two. Reading needs no word from the owner. Each builder starts when its own
+  reading is there.
 - Write the kickoff from [`KICKOFF.md`](KICKOFF.md), read again at each kickoff.
-- Start the other named, eligible lanes. Follow the host's instructions above for receiving reports.
 
 ## Effort
 
 Set the effort of every session and subagent as you start it: one that is not told inherits yours.
-Judge each assignment by itself, since one milestone can hold several kinds. Between two rows take
-the higher.
+Judge each assignment by itself, and between two rows take the higher, unless the owner names one.
 
-| Assignment | Effort |
+| Build | Effort |
 |---|---|
-| Build: removals, documents, other routine work | medium |
-| Build: well-defined work | high |
-| Build: what is judged by how it looks or moves, or must hold its state through undo, reset and interruption | extra high |
-| Reading: maps code or writes a design | high; extra high where it has to work out new maths |
-| Checking the design of an extra-high build before it is built | extra high |
-| Reviewing finished code | extra high |
-| Disproving a reviewer's findings | high |
-| Mending what the review found | as the build |
+| Removals, documents, other routine work | medium |
+| Well-defined work | high |
+| What is judged by how it looks or moves, or must hold its state through undo, reset and interruption | extra high |
 
-The rows for builds come from one run of 32 (2026-12). High took a median of 29 minutes to the
-report and 12 rounds of mends over 8 builds; extra high 32 minutes and 10 rounds over 23. The
-builds differed in size, so this is a hint and not a measurement. Record each build's effort where
-the project records outcomes.
+[SUBAGENTS.md](SUBAGENTS.md) has the levels for readers, reviewers and checkers. All of them are
+judgement, so record each build's effort where the project records outcomes.
 
 ## On a report
 
@@ -115,31 +112,34 @@ the project records outcomes.
    interim note tells of a red check, have the builder name its cause before the whole check
    runs again.
 
-   Verify the branch and tip against Git. From the assigned base (new base after a verified
-   rebase), run `git diff --name-status --no-renames <base> <tip> --` and inspect
-   `git status --porcelain=v1 -uall --no-renames` in the builder's worktree. Compare actual
-   paths, including additions, deletions and both ends of moves, against the kickoff and other
-   unmerged work. Read the diff in each shared file against its assigned changes. Stop on
-   unexplained edits or overlap. Have the builder correct them or settle revised scope and
-   order with the owner before proceeding. Recheck after any change.
+   Verify the branch, the tip and a clean worktree against Git. Compare the files changed since the
+   assigned base with the kickoff's paths and other unmerged work. Read the diff of each shared file
+   against its assigned changes. An unexplained edit or overlap goes back to the builder; settle a
+   change of scope or order with the owner.
 2. Check the shots with your own eyes and take one independent reading where a number decides.
    Accept quoted output for the tree it tested. Record the tip, pending work or blocker and
    next action. Resume that session when it can proceed. Ask the owner only for decisions
    needed now. Only a complete green report within scope moves to `awaiting verdict`.
-3. Start only eligible work the owner named for this report. If the host refuses a start on a
-   report turn, propose a card where supported or use the owner's next message.
-4. Tell the owner what was built in two lines, how to play it (command, addresses and what
+3. Have code reviewed before the play where it is judged by look, motion or input, or must hold its
+   state, and a removal read for lost checks, as SUBAGENTS.md says. Other work goes without.
+4. Hand the build over once its gate is green and no known fault shows in play. Name an open doubt
+   in one line and look into it beside the play. The merge waits until it is settled, and a mend that
+   changes what the owner saw or pressed is shown again.
+5. Start the eligible work the owner has named, without asking again, and say so. If the host
+   refuses a start on a report turn, propose a card where supported or use the owner's next message.
+6. Tell the owner what was built in two lines, how to play it (command, addresses and what
    to judge) and the open points. Attribute the session's claims. Check your own conclusions
    in the repo first or mark them as inferences.
-5. End with one question whose first answer carries the verdict and the starts, one step ahead.
-   "Pass. Start <next> and start <the one after> when <next> reports."
-6. Take the readings marked `after the report` when the machine is next free.
+7. End with one question whose first answer carries the verdict and the starts, one step ahead. It
+   names every milestone the verdict makes eligible and the paths they share. "Pass. Start <a> and
+   <b> now, and <c> when <a> lands."
+8. Take the readings marked `after the report`.
 
 ## On the verdict
 
-- **A pass.** Record the verdict and `accepted` by explicit path. Give the remaining step if
-  integration must wait. Respect the agreed order for shared changes. Otherwise use start
-  order unless the owner sets another order.
+- **A pass.** Record the verdict and `accepted`, or `done` if it has landed, by explicit path. Give
+  the remaining step if integration must wait. Land shared changes in the agreed order, the rest in
+  start order, unless the owner sets another.
 - **A correction.** Return to `building` and send the requirement to the same session. Tell any
   session stacked on it about the fix at its next report.
 - **A verdict that changes a later milestone's design.** Fix the brief in place first. Tell the
@@ -149,21 +149,18 @@ the project records outcomes.
 
 1. For a stacked branch whose parent has landed, wait for its report and a clean worktree.
    Rebase it once with `git -C <its worktree> rebase --onto main <original cut commit>`.
-   Record the new base and tip, repeat the scope check and run the verify command there.
+   Record the new base and tip, compare the paths again and run the verify command there.
    If the parent correction changes the play, show it before merging.
-2. Pin the current main commit and the reviewed tip. Confirm the branch still points there.
-   Run `git merge-tree --write-tree <main-commit> <tip>`. This leaves refs, index and
-   worktree alone. Only exit 0 gives a usable tree. On exit 1 send the conflicts to the
-   builder. On any other failure stop and resolve the error. Repeat report checks and
-   the trial after a fix or if either commit changes.
-3. Inspect `git diff --no-renames <main-commit> <tree> --` for actual paths and shared changes
-   against ownership again. Compare the result with the tested tree. Have the builder check
-   affected work on the integrated tree under the brief's gate rules. Resolve discrepancies
-   before merging.
-4. Squash-merge the reviewed tip from a clean main checkout. Confirm the staged tree matches
-   the trial with `git write-tree` before committing. Stop on any mismatch. Record `done` with
-   the actual squash commit and link to the evidence. Commit the records by explicit path.
-   Then start what the owner named.
+2. Pin the current main commit and the reviewed tip, and confirm the branch still points there.
+   Run `git merge-tree --write-tree <main-commit> <tip>`, which leaves refs, index and worktree
+   alone. Only exit 0 gives a usable tree. On exit 1 send the conflicts to the builder; on any other
+   failure stop and resolve it. Repeat the report checks and the trial after a fix or if either
+   commit changes.
+3. Where that tree differs from the tested one, read the difference and have the builder check the
+   affected work on the integrated tree under the brief's gate rules.
+4. Squash-merge the reviewed tip from a clean main checkout. Commit only when `git write-tree`
+   shows that the staged tree is the trial's. Record `done` (`awaiting verdict` if the play is due)
+   with the squash commit and a link to the evidence. Commit the records by explicit path.
 
 ## Other lanes
 
@@ -173,15 +170,17 @@ beside a build session.
 
 ## Your own context
 
-Keep each `Status:` current. Replace a superseded next action in place. Put lasting measurements,
-verdicts and traps under the milestone and link to detailed findings on the branch.
+Keep each `Status:` current. Put lasting measurements, verdicts and traps under the milestone and
+link to detailed findings on the branch. Write a condition the owner sets into the brief at the
+step it holds back, and read that step before you promise it: a summary wears conditions down.
+Keep kickoffs and scripts in a folder that outlives the session.
 
 After compaction or a change of host, reconcile the brief, live sessions, worktrees and Git
 before acting. For a handoff, confirm the old writer has stopped. Give the replacement the same
 branch and findings, last tested commit, checks still due, running services and next decision.
-Resume at the unfinished step. A build awaiting the owner's verdict stays there. A background
+Resume at the unfinished step; a build awaiting the verdict stays there. A background
 job that is still running needs its result collected once. Reading wider than a file or two
-goes to a reading subagent with one or two questions where available.
+goes to a reading subagent with one or two questions.
 
 ## Closing the run
 
