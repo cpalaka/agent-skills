@@ -54,8 +54,9 @@ Use the host's way of starting and hearing from a build session.
    Follow that Skill's **Status lines** section for the brief. Check access to the brief's
    records. If the project's `AGENTS.md` specifies outcome recording, follow its instructions
    from kickoff through review, corrections and landing. The brief alone determines progress.
-   Ask once for any missing choices about starts, model
-   and effort, together with any permission the host needs to launch and contact the sessions.
+   Ask once for any missing choices about starts and
+   model, together with any permission the host needs to launch and contact the sessions. Effort
+   follows the table under **Effort** unless the owner names one.
 
 Done when every open milestone carries both lines, every done check line says how it is shown and
 what it takes, every gate is inside its budget or says why not, and the owner has named the first
@@ -85,6 +86,28 @@ starts.
   repo's `AGENTS.md` says how to set one up; where it is silent, find out once and write it there.
 - Write the kickoff from [`KICKOFF.md`](KICKOFF.md), read again at each kickoff.
 - Start the other named, eligible lanes. Follow the host's instructions above for receiving reports.
+
+## Effort
+
+Set the effort of every session and subagent as you start it: one that is not told inherits yours.
+Judge each assignment by itself, since one milestone can hold several kinds. Between two rows take
+the higher.
+
+| Assignment | Effort |
+|---|---|
+| Build: removals, documents, other routine work | medium |
+| Build: well-defined work | high |
+| Build: what is judged by how it looks or moves, or must hold its state through undo, reset and interruption | extra high |
+| Reading: maps code or writes a design | high; extra high where it has to work out new maths |
+| Checking the design of an extra-high build before it is built | extra high |
+| Reviewing finished code | extra high |
+| Disproving a reviewer's findings | high |
+| Mending what the review found | as the build |
+
+The rows for builds come from one run of 32 (2026-12). High took a median of 29 minutes to the
+report and 12 rounds of mends over 8 builds; extra high 32 minutes and 10 rounds over 23. The
+builds differed in size, so this is a hint and not a measurement. Record each build's effort where
+the project records outcomes.
 
 ## On a report
 
