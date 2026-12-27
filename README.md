@@ -77,10 +77,11 @@ A session started by a coordinator runs the same loop and reports to it: the coo
 The other process Skill. One session runs a brief's build through build sessions the owner can
 open, or through subagents in worktrees of their own: it writes each kickoff with a measured reading
 list, checks each report for what the report cannot show, brings the owner one play per milestone,
-and records the verdict. Code judged by look, motion or input is reviewed before the play. Each milestone says
-what it starts after (a verdict, a merge, nothing) and which paths it touches, so a build can start
-from the branch the owner is still playing, in its own worktree, and two run side by side only on
-disjoint paths unless the brief assigns the overlap. The owner names every start, one step ahead.
+and records the verdict. Agents check the brief itself before the first start, and code judged by
+look, motion or input before the play. Each milestone says what it starts after (a verdict, a
+merge, nothing) and which paths it touches, so a build can start from the branch the owner is still
+playing, in its own worktree, and two run side by side only on disjoint paths unless the brief
+assigns the overlap. The owner names every start, one step ahead.
 Invoke `/coordinate` in Claude desktop or `$coordinate` in Codex with both Skills installed.
 For Codex desktop, explicitly request the worktree chats and authorize follow-ups for the
 named starts.
@@ -90,7 +91,7 @@ nothing else.
 
 [`SKILL.md`](coordinate/SKILL.md) · [`KICKOFF.md`](coordinate/KICKOFF.md), the template for the
 message that starts a build session · [Codex session handling](coordinate/CODEX.md) ·
-[subagents, reading ahead and reviews](coordinate/SUBAGENTS.md)
+[subagents, brief checks, reading ahead and reviews](coordinate/SUBAGENTS.md)
 
 ### domain-modeling
 

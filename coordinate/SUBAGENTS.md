@@ -11,17 +11,39 @@ For a host where you start agents of your own. In Claude Code the tools are `Age
 | A mend or a correction | a message to the subagent that built it | as the build |
 | Reading ahead: maps code or writes a design | a subagent for each part | high; extra high for new maths |
 | Checking a design read ahead for an extra-high build | a subagent beside the builder | extra high |
-| Reviewing finished code: the finder | a subagent for each area | extra high |
-| Reviewing finished code: the checker | a subagent after each finder | high |
+| Checking the brief, or reviewing finished code: the finder | an agent for each part or area | extra high |
+| Checking the brief, or reviewing finished code: the checker | an agent after each finder | high |
 
-Where the owner has asked for workflows, one can run the reading, the design checks and the reviews.
-It reports only when its last agent ends, so give each milestone read ahead, and each area
-reviewed, a workflow of its own.
+The brief's check always runs as a workflow. The reading, the design checks and the reviews can run
+as one too where the owner has asked for workflows or ultracode is on. A workflow reports only when
+its last agent ends, so give each milestone read ahead, and each area reviewed, one of its own.
+
+**Ultracode changes the route; the sizes in this file stay.** The number of agents, the single
+rounds, the time limits and the work that goes without are as written here. Only the owner's own
+words widen a check, and only the one they name.
+
+## Checking the brief
+
+- Call `Workflow` once for the whole check, whether or not the owner asked for workflows: no build
+  starts until its last agent ends. Without that tool use subagents, and without either read the
+  brief yourself in the same parts.
+- Give each group of milestones whose rules act on each other one finder. One more takes the claims
+  about the code, the done checks and how the milestones fit: a done check that is green on today's
+  code is a fault. A short brief has two finders, and four is the most.
+- A finder tries each rule at its limits, by a script where it can: an input held, repeated,
+  interrupted or joined with another. It reads every number and claim against the code. It returns
+  what it has after about ten minutes and names what it did not reach.
+- One checker follows each finder and tries to disprove its faults. It answers two things apart: is
+  the fault true, and would it lead a builder wrong or reach the owner in play. It also tries the
+  proposed mend.
+- One round. Read the mends against the rest of the brief yourself.
 
 ## Builds
 
 - Make the worktree yourself. The subagent's shell may start in another checkout, so the kickoff
-  gives the absolute path and every command begins with `cd <that path> &&`.
+  gives the absolute path and every command begins with `cd <that path> &&`. Remove it, without
+  force, once its milestone is `done`, nothing is stacked on it and any evidence Git ignores is
+  copied to the findings.
 - Name the model as well as the effort at each start.
 - Keep the run's standing rules (setup, checks, commits, the report) in one file. Every kickoff
   points to it in place of repeating them.
@@ -50,9 +72,10 @@ reviewed, a workflow of its own.
 - One checker follows each finder and tries to disprove its faults. It answers three things apart:
   is the fault true, would the owner meet it in ordinary use, and what was not measured. It also
   tries the proposed cure.
-- True faults met in ordinary use go to the builder as each area ends. Write the others down with
-  their numbers.
+- True faults that the owner would meet in ordinary use, or that break the brief or a done check, go
+  to the builder as each area ends. Write the others down with their numbers.
 - For a removal, one reader takes the place of the review. It lists each deleted
   check and what still holds its rule.
 - Read a mend yourself. It gets one finder and one checker only when it adds behaviour.
-- A review holds the code to the brief. A wrong rule in the brief shows only in the owner's play.
+- A review holds the code to the brief. A wrong rule that the brief's check missed shows only in the
+  owner's play.

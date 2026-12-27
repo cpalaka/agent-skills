@@ -20,7 +20,7 @@ By host:
 - **Codex.** Read [CODEX.md](CODEX.md) before the first start: worktree chats, waits and
   follow-ups. The kickoff and the division of work stay the same.
 - **Subagents.** A build only you steer can be a subagent in its own worktree. Read
-  [SUBAGENTS.md](SUBAGENTS.md) before the first one, and before any reading ahead or review.
+  [SUBAGENTS.md](SUBAGENTS.md) before you start any agent.
 - If no route is available, prepare the kickoff for a separate session the owner can open and say
   what remains manual.
 
@@ -54,16 +54,22 @@ By host:
    landing. The landing and the next start go ahead without it, and a missed bound goes to the
    owner as a finding. Where cost is what the milestone is for, its reading stays in the gate, as
    one clean run.
-5. Check that the `build` Skill is installed for the builder's host (`~/.claude/skills`,
+5. **Check the brief** before any build starts: agents test the open milestones' rules, numbers,
+   done checks and claims about the code, as SUBAGENTS.md says. Routine milestones, and those
+   unchanged since a check the brief records, go without. Mend plain mistakes in place, and settle
+   with the owner a mend that changes what they would see, press or play. While the owner is away,
+   mark that mend `pending`: its milestone waits, unless the brief lets plays wait. Record the check
+   in the brief, in the commit that holds its mends.
+6. Check that the `build` Skill is installed for the builder's host (`~/.claude/skills`,
    `~/.agents/skills` or the project's own) and flag it if missing. Follow its **Status lines**
    section for the brief. Check access to the brief's records. If the project's `AGENTS.md`
    specifies outcome recording, follow it from kickoff through review, corrections and landing.
-6. Settle the starts once: the milestones the owner names now, the model, and any permission the
+7. Settle the starts once: the milestones the owner names now, the model, and any permission the
    host needs for them. Where the brief and the owner's last word on starts differ, ask.
 
 Done when every open milestone carries both lines, every done check line says how it is shown and
-what it takes, every gate is inside its budget or says why not, and the owner has named the first
-starts.
+what it takes, every gate is inside its budget or says why not, the brief's check is recorded or
+not due, and the owner has named the first starts.
 
 ## Starting a build
 
