@@ -32,7 +32,8 @@ By host:
 
    Where the brief names a run branch, "main" below means that branch, in a worktree of its own for
    your merges and records. A green milestone whose play the brief lets wait lands there before the
-   play, as `awaiting verdict`. The real main moves once, after every verdict the brief names.
+   play, as `awaiting verdict`. The real main moves once, after every verdict the brief names, by
+   fast-forward, so that each milestone arrives as its one commit.
 2. Read the brief whole, with the repo's `AGENTS.md` and `GLOSSARY.md`. Coordinate a brief that is
    settled; one still being designed goes back to the session designing it.
 3. Make the brief runnable. Each open milestone carries a done check, a `Status:` line and two
@@ -44,6 +45,9 @@ By host:
    Read each done check line for how it is shown. A line that does not say gets the cheapest way
    that can show it, as a command or as the owner's look, written into the brief with the owner.
    Every line is shown once, at the gate; one that must run earlier names the step it guards.
+
+   Read how the brief lands its milestones against [Landing](#landing). A line that lands them
+   another way is settled with the owner here, and mended in the brief.
 4. Budget each gate at ten minutes. Write the expected minutes beside every check, from the
    repo's run log or its last run, or `unmeasured`. Over ten, settle with the owner which checks
    are cut, which are narrowed (one backend, the cases the change can reach), and which stay with
@@ -151,7 +155,22 @@ judgement, so record each build's effort where the project records outcomes.
 - **A verdict that changes a later milestone's design.** Fix the brief in place first. Tell the
   owner which running session it overtakes, and ask whether to stop it.
 
-## Before each squash
+## Landing
+
+**A milestone lands as one commit,** on main and on a run branch alike. Only the owner's own words,
+quoted in the brief, land one as more. A brief that asks for more without them is landed as one
+commit when the owner is away, and the report says so.
+
+- **Commits by item** stay on the milestone's branch. A local tag `landed/<branch>` on the reviewed
+  tip keeps them once the branch is gone. To take one item back, run `git revert <its commit>` on
+  main.
+- **The records travel with a landing.** Between landings your `Status:` lines, notes and mends to
+  the brief are uncommitted edits in your own checkout, and the next squash takes them in. They get
+  a commit of their own in three cases: before the first start, when a builder must read the change
+  from its own checkout, and once at the close of the run. A brief in another repo gets one commit a
+  landing.
+
+Before each squash:
 
 1. For a stacked branch whose parent has landed, wait for its report and a clean worktree.
    Rebase it once with `git -C <its worktree> rebase --onto main <original cut commit>`.
@@ -164,9 +183,11 @@ judgement, so record each build's effort where the project records outcomes.
    commit changes.
 3. Where that tree differs from the tested one, read the difference and have the builder check the
    affected work on the integrated tree under the brief's gate rules.
-4. Squash-merge the reviewed tip from a clean main checkout. Commit only when `git write-tree`
-   shows that the staged tree is the trial's. Record `done` (`awaiting verdict` if the play is due)
-   with the squash commit and a link to the evidence. Commit the records by explicit path.
+4. Tag the reviewed tip. Squash-merge it from a main checkout whose index is empty and whose only
+   edits are your records. Go on only when `git write-tree` shows that the staged tree is the
+   trial's. Then record `done` (`awaiting verdict` if the play is due) with the tag and a link to
+   the evidence, stage the records by explicit path, and commit it all once, with the milestone in
+   the subject.
 
 ## Other lanes
 

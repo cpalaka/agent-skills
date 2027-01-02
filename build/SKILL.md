@@ -53,10 +53,11 @@ Status: done | 25ba345 | pass | [evidence](#m2-results)
 ```
 
 On completion give the actual landing commit, verdict if applicable and a link to the
-evidence heading. Include kickoff, report and merge times where required. Flag any
-exceptions or remaining follow-ups on the line. Omit unknown or inapplicable fields. Keep
-the full verdict, measurements, tested revisions and findings under the milestone or linked
-from it. Preserve that evidence when shortening a line.
+evidence heading. A line inside the landing commit cannot name it: give the tag
+`landed/<branch>`, set on the branch's tip before the squash. Include kickoff, report and
+merge times where required. Flag any exceptions or remaining follow-ups on the line. Omit
+unknown or inapplicable fields. Keep the full verdict, measurements, tested revisions and
+findings under the milestone or linked from it. Preserve that evidence when shortening a line.
 
 ## The loop
 
@@ -93,9 +94,10 @@ For each milestone, in order:
    back to step 1 with the verdict as its requirement. On a pass, update the line as in step 5.
    Where the project keeps an outbox to a design repo (`docs/to-design.md`), append the
    accepted milestone's entry in the form the file's head gives, in the verdict commit.
-7. In a kept repo, squash-merge the branch locally after acceptance. Commit the verdict where
-   required and the `Status:` line before merging. Record `done` with the squash commit after
-   landing.
+7. In a kept repo, land the milestone as one commit after acceptance: tag the branch's tip
+   `landed/<branch>`, squash-merge it locally, and put the verdict where required and the
+   `Status:` line, now `done`, in that same commit. A brief in another repo is committed there,
+   once, after the landing.
 8. Go on to the next milestone. The `Status:` lines carry the state, so a fresh session
    resumes as well as this one.
 
